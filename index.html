@@ -274,6 +274,8 @@ code.fmt{direction:ltr;text-align:left}
 html:not(.site) .siteonly{display:none!important}
 html.site #toolbar{z-index:25}   /* Guide / Donate stay reachable while the dataset loads */
 html.site #upload,html.site #btnUpload{display:none!important}   /* the data is built in: there is nothing to upload on the website */
+html.site .stat{grid-template-columns:repeat(2,1fr)}   /* Data card: Samples and Countries only (no file name, no "Files" count) */
+html.site #dataFiles{display:none}
 #toolbar a.tb{text-decoration:none}
 #toolbar .tb.donate{background:linear-gradient(135deg,#ff6b9d,#ff8e53);color:#fff;box-shadow:0 6px 16px rgba(255,107,157,.35)}
 #toolbar .tb.donate:hover{filter:brightness(1.07);color:#fff}
@@ -2195,12 +2197,12 @@ function updateNearList(){
 }
 function refreshCounts(){
   var stat=function(n,k){ return '<div><b>'+nf(n)+'</b><span>'+esc(k)+'</span></div>'; };
-  if(!DS){ $('dataStat').innerHTML=stat(0,_('stSamples'))+stat(0,_('stCountries'))+stat(0,_n('stFile',0)); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
+  if(!DS){ $('dataStat').innerHTML=stat(0,_('stSamples'))+stat(0,_('stCountries'))+(SITE?'':stat(0,_n('stFile',0))); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
   var m=0,h=0, pc={}; for(var i=0;i<DS.n;i++){ if(DS.hist[i]) h++; else m++; pc[DS.prefix[i]]=(pc[DS.prefix[i]]||0)+1; }
   $('cModern').textContent=nf(m); $('cHist').textContent=nf(h);
-  $('dataStat').innerHTML=stat(DS.n,_('stSamples'))+stat(DS.countries.length,_('stCountries'))+stat(FILES.length,_n('stFile',FILES.length));
+  $('dataStat').innerHTML=stat(DS.n,_('stSamples'))+stat(DS.countries.length,_('stCountries'))+(SITE?'':stat(FILES.length,_n('stFile',FILES.length)));
   $('sub').textContent=nf(DS.n)+' '+_('stSamples')+' · '+nf(DS.countries.length)+' '+_('stCountries');
-  var fh=''; FILES.forEach(function(f){ fh+='<div class="frow"><span class="fn" title="'+esc(f.name)+'">'+bdi(esc(f.name))+'</span><span class="fs">'+nf(f.rows.length)+' '+esc(_('rowsTxt'))+'</span></div>'; }); $('dataFiles').innerHTML=fh;
+  var fh=''; if(!SITE) FILES.forEach(function(f){ fh+='<div class="frow"><span class="fn" title="'+esc(f.name)+'">'+bdi(esc(f.name))+'</span><span class="fs">'+nf(f.rows.length)+' '+esc(_('rowsTxt'))+'</span></div>'; }); $('dataFiles').innerHTML=fh;
   var rows='';
   Object.keys(pc).sort().forEach(function(p){ var st=srcState(p);
     rows+='<label class="sw"><span class="tx">'+esc(p)+' <span class="cnt">'+nf(pc[p])+'</span></span><input type="checkbox" data-src="'+esc(p)+'"'+(st.show?' checked':'')+'><span class="tk"></span></label>'; });
@@ -2724,7 +2726,7 @@ async function dnWcClick(){
 }
 
 // ---- the built-in dataset: one file that lives on this site, read once when the page opens (nothing is uploaded, nothing is sent anywhere)
-var DATA_URL='data/AllG25_final_prefixed_v7.txt', DATA_NAME='AllG25_final_prefixed_v7.txt', dataState='idle', dataP=null;
+var DATA_URL='data/AllG25_final_prefixed_v7.txt', DATA_NAME='G25 dataset', dataState='idle', dataP=null;   // DATA_NAME is never shown: the website's Data card has no file row
 var dataKey='';                       // the text key of the card that is showing: a language switch while the card is open re-writes it
 function dataUI(kind,key){
   var el=$('dataLoad'); el.className=kind?'show '+kind:''; dataKey=kind?(key||''):'';
