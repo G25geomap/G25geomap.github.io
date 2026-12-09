@@ -2964,12 +2964,17 @@ function creditToCanvas(g,cw,ch){          // the saved PNG also carries a credi
   g.restore();
 }
 // ---- the mascot under the Donate button: always there (a small corner of the map), plays by itself and opens the donate window
+//      It hangs on the same edge of the map as the toolbar (the end edge: the right one, the left one in a right-to-left language) and keeps the
+//      distance from that edge that centres it under the button. Both therefore move together when the map area changes width (the side panel
+//      is dragged), frame by frame, without waiting for a script; this function only has to run when the button itself moves (language, font, window).
 function stickerPlace(){
   var st=$('dnSticker'), tb=$('toolbar'), bd=$('btnDonate'); if(!st||!tb||!bd||st.hidden) return;
   var host=st.offsetParent||document.body, hr=host.getBoundingClientRect(), br=bd.getBoundingClientRect(), tr=tb.getBoundingClientRect();
   if(!br.width||!tr.height) return;
-  var w=st.offsetWidth||90, left=br.left+br.width/2-hr.left-w/2;
-  st.style.right='auto'; st.style.left=Math.round(Math.max(6,Math.min(hr.width-w-6,left)))+'px';
+  var w=st.offsetWidth||90, cx=br.left+br.width/2, rtl=(getComputedStyle(host).direction==='rtl');
+  var off=rtl?(cx-hr.left-w/2):(hr.right-cx-w/2);                  // distance of the mascot's end edge from the map's end edge
+  off=Math.round(Math.max(6,Math.min(hr.width-w-6,off)));
+  st.style[rtl?'right':'left']='auto'; st.style[rtl?'left':'right']=off+'px';
   st.style.top=Math.round(tr.bottom-hr.top+2)+'px';
 }
 // ---- the toolbar and the zoom buttons share the top edge of the map: icons only when the map area is too narrow for the full toolbar
@@ -3076,7 +3081,7 @@ function siteInit(){
   $('dnStickerX').addEventListener('click',function(){ $('dnSticker').hidden=true; try{ localStorage.setItem('g25geo-sticker','0'); }catch(e){} });
   if(window.ResizeObserver){
     try{ new ResizeObserver(stickerPlace).observe($('toolbar')); }catch(e){}
-    try{ new ResizeObserver(function(){ requestAnimationFrame(toolbarPlace); }).observe($('stage')||document.body); }catch(e){}   // the map area changes size with the window and with the side panel
+    try{ new ResizeObserver(function(){ requestAnimationFrame(function(){ toolbarPlace(); stickerPlace(); }); }).observe($('stage')||document.body); }catch(e){}   // the map area changes size with the window and with the side panel
   }
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ toolbarPlace(); stickerPlace(); });
   window.addEventListener('resize',function(){ if(tourOn) tourPlace(); toolbarPlace(); stickerPlace(); });
