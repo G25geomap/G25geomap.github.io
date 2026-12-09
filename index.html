@@ -424,6 +424,28 @@ html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}/* Korean words 
 html:lang(ar),html:lang(ur){--font:"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 html.langbusy #langSel{cursor:progress;opacity:.65}
 .row.col .hint{color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}
+/* ---------- Closest / farthest: the Samples | Countries switch and the country table ---------- */
+.nseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:11px;margin-bottom:8px}
+.nseg button{border:none;background:none;border-radius:8px;padding:7px 6px;cursor:pointer;color:var(--ink-2);font:inherit;font-weight:600;font-size:12.5px;transition:.18s;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nseg button:hover{background:var(--accent-soft)}
+.nseg button.on{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 4px 12px rgba(91,108,255,.32)}
+.nseg button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+#nearCList{max-height:330px;display:none;margin-top:6px}
+#nearCList{container-type:inline-size}
+@container (max-width:290px){#nearCList .it{gap:6px;padding-inline:8px}#nearCList .it .rk{width:18px}}   /* narrow panel or phone: give the country names more room */
+#nearCNote{display:none}
+.it .cn,.it .av{flex:none;text-align:end}
+.it .cn{width:46px}
+.it .av{width:54px;color:var(--ink-2);font-weight:600}
+.it.ch{position:sticky;top:0;z-index:2;background:var(--surface);cursor:default;padding-top:6px;padding-bottom:6px;font-size:10.5px}
+.it.ch:hover{background:var(--surface)}
+.it.ch .dot{visibility:hidden}
+.it.ch .n{color:var(--muted);font-weight:600}
+.it.ch small{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.it.ch .n,.it.ch small{padding:3px 0;margin:-3px 0}   /* room above and below the text: overflow:hidden would otherwise cut the accent of a capital such as É */
+.it.ch .av{color:var(--muted)}
+.it[data-nc]:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
 </style>
 </head>
 <body>
@@ -541,13 +563,16 @@ html.langbusy #langSel{cursor:progress;opacity:.65}
     </details>
 
     <details class="card" open id="nearCard">
-      <summary><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="t" data-i18n="cardNear">Closest / farthest samples</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+      <summary><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="t" data-i18n="cardNear">Closest / farthest</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
+        <div class="nseg" role="group" data-i18n-aria="cardNear"><button type="button" class="on" id="nvS" aria-pressed="true" data-i18n="nearTabSamples">Samples</button><button type="button" id="nvC" aria-pressed="false" data-i18n="nearTabCountries">Countries</button></div>
         <select class="sel" id="nearMode"><option value="near" data-i18n="nearFirst">Closest first</option><option value="far" data-i18n="farFirst">Farthest first</option></select>
         <div class="help" id="nearInfo" style="margin-top:10px"></div>
         <div class="list scroll" id="nearList"></div>
+        <div class="help" id="nearCNote" data-i18n="nearCNote" style="margin-top:10px">Average distance of each country's samples to your selection. Only samples shown on the map count; ticked ones are left out. Click a country to zoom to it.</div>
+        <div class="list scroll" id="nearCList"></div>
       </div>
-    </details>
+</details>
 
     <div class="supcard siteonly" id="supCard">
       <div class="dnimg"><img src="assets/chibi-still.webp" width="367" height="332" alt="" loading="lazy" decoding="async"></div>
@@ -682,7 +707,7 @@ var BASEMAPS={
 };
 
 // =============== state
-var S={showModern:true,showHist:true,src:{},dyn:false,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near'};
+var S={showModern:true,showHist:true,src:{},dyn:false,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near',nearView:'samples'};
 var DS=null, FILES=[];
 var W=0,H=0,dpr=1,dirty=true;
 var view={z:2,cx:0.5,cy:0.5};
@@ -755,9 +780,15 @@ var LANGS={
    "refLabelsSub": "Light, Dark and Satellite maps · Esri's names are used instead of the built-in ones",
    "refLabelsTip": "More detailed labels are available for the Light, Dark and Satellite maps only",
    "labelsTip": "This map already shows its own place names",
-   "cardNear": "Closest / farthest samples",
+   "cardNear": "Closest / farthest",
    "nearFirst": "Closest first",
    "farFirst": "Farthest first",
+   "nearTabSamples": "Samples",
+   "nearTabCountries": "Countries",
+   "nearColCountry": "Country",
+   "nearColN": "Samples",
+   "nearColAvg": "Average",
+   "nearCNote": "Average distance of each country's samples to your selection. Only samples shown on the map count; ticked ones are left out. Click a country to zoom to it.",
    "nearHint": "Tick samples or a country in the Sample panel to see the ranking.",
    "loadFirst": "Load data first.",
    "noSamples": "No samples to show.",
@@ -913,7 +944,7 @@ var LANGS={
    "tour5t": "5 · Color scale and look",
    "tour5b": "Choose a linear or rank scale and raw or ×100 distances, and let the scale adapt to what is on screen while you zoom. Under <b>Appearance</b> you can change the marker size, opacity and the base map.",
    "tour6t": "6 · Closest and farthest",
-   "tour6b": "A ranked list of the samples closest to — or farthest from — your selection. Click a name to fly to that sample on the map.",
+   "tour6b": "A ranked list of the samples closest to — or farthest from — your selection. The Countries tab ranks whole countries by the average of their samples. Click a name to fly to it on the map.",
    "tour7t": "7 · Save your results",
    "tour7b": "Save the current view as a <b>PNG</b> image (with its legend), or export all distances as a <b>CSV</b> table.",
    "tour8t": "Support the site",
@@ -981,9 +1012,15 @@ var LANGS={
    "refLabelsSub": "نقشه‌های روشن، تیره و ماهواره‌ای · به‌جای نام‌های داخلی، نام‌های Esri نمایش داده می‌شود",
    "refLabelsTip": "برچسب‌های دقیق‌تر فقط برای نقشه‌های روشن، تیره و ماهواره‌ای در دسترس است",
    "labelsTip": "این نقشه خودش نام مکان‌ها را نشان می‌دهد",
-   "cardNear": "نزدیک‌ترین / دورترین نمونه‌ها",
+   "cardNear": "نزدیک‌ترین / دورترین",
    "nearFirst": "نزدیک‌ترین‌ها اول",
    "farFirst": "دورترین‌ها اول",
+   "nearTabSamples": "نمونه‌ها",
+   "nearTabCountries": "کشورها",
+   "nearColCountry": "کشور",
+   "nearColN": "نمونه",
+   "nearColAvg": "میانگین",
+   "nearCNote": "میانگینِ فاصله‌ی نمونه‌های هر کشور تا انتخاب شما. فقط نمونه‌هایی که روی نقشه نشان داده می‌شوند حساب می‌شوند و نمونه‌هایی که خودتان تیک زده‌اید کنار گذاشته می‌شوند. روی یک کشور کلیک کنید تا نقشه روی آن زوم شود.",
    "nearHint": "برای دیدن رتبه‌بندی، در بخش «نمونه» چند نمونه یا یک کشور را تیک بزنید.",
    "loadFirst": "ابتدا داده‌ها را بارگذاری کنید.",
    "noSamples": "نمونه‌ای برای نمایش نیست.",
@@ -1139,7 +1176,7 @@ var LANGS={
    "tour5t": "5 · مقیاس رنگ و ظاهر",
    "tour5b": "مقیاس خطی یا رتبه‌ای و فاصله‌ی خام یا ×100 را انتخاب کنید و بگذارید مقیاس هنگام بزرگ‌نمایی با نقطه‌های روی صفحه تطبیق پیدا کند. در بخش <b>ظاهر</b> اندازه‌ی نقطه، شفافیت و نقشه‌ی پایه را عوض کنید.",
    "tour6t": "6 · نزدیک‌ترین و دورترین",
-   "tour6b": "فهرستی رتبه‌بندی‌شده از نمونه‌هایی که به انتخاب شما نزدیک‌ترین یا از آن دورترین‌اند. روی یک نام کلیک کنید تا نقشه به آن نمونه برود.",
+   "tour6b": "فهرستی رتبه‌بندی‌شده از نمونه‌هایی که به انتخاب شما نزدیک‌ترین یا از آن دورترین‌اند. زبانه‌ی «کشورها» خودِ کشورها را بر پایه‌ی میانگینِ نمونه‌هایشان رتبه‌بندی می‌کند. روی یک نام کلیک کنید تا نقشه به آن برود.",
    "tour7t": "7 · ذخیره‌ی نتیجه",
    "tour7b": "نمای فعلی را به‌صورت تصویر <b>PNG</b> (همراه با راهنمای رنگ) ذخیره کنید یا همه‌ی فاصله‌ها را به‌صورت جدول <b>CSV</b> بگیرید.",
    "tour8t": "از سایت حمایت کنید",
@@ -1162,7 +1199,7 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"d81520e89e"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"614a1295de"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"af3dc5a62f"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"f76ed05f78"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"8d5a335e78"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"e6eda6366f"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"49aa53474c"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"96507253f5"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"001b50495f"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5ebefa6485"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ce6ba0a66a"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"b343cc973f"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"659c3c8015"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"4df32556b3"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"bcbd905233"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"4d982354f2"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -2187,21 +2224,65 @@ function runSearch(){
 $('refSearch').addEventListener('input',function(){ clearTimeout(searchT); searchT=setTimeout(runSearch,120); });
 $('refSearch').addEventListener('keydown',function(e){ if(e.key==='Escape'){ $('refSearch').value=''; runSearch(); } });
 
+// ----- Closest / farthest: the samples, or the countries ranked by the average distance of their samples
+// Which samples count is the same for both views: shown on the map, used in the calculation, not ticked themselves, with a distance.
+// A country's value is the plain mean of the distances of those samples (the distance of a sample is the one to its nearest ticked sample).
+function setNearView(v){
+  S.nearView=(v==='countries')?'countries':'samples';
+  var c=(S.nearView==='countries');
+  $('nvS').classList.toggle('on',!c); $('nvS').setAttribute('aria-pressed',c?'false':'true');
+  $('nvC').classList.toggle('on',c);  $('nvC').setAttribute('aria-pressed',c?'true':'false');
+  updateNearList();
+}
+function nearCountryRows(idx){          // idx: the counted samples -> [{c: country index, n: samples counted, m: mean distance}]
+  var cnt={}, sum={}, keys=[], k, i, c;
+  for(k=0;k<idx.length;k++){ i=idx[k]; c=DS.country[i]; if(!(c in cnt)){ cnt[c]=0; sum[c]=0; keys.push(c); } cnt[c]++; sum[c]+=DIST[i]; }
+  return keys.map(function(c){ return {c:+c,n:cnt[c],m:sum[c]/cnt[c]}; });
+}
+function renderNearCountries(idx,lo,span){
+  var box=$('nearCList'), rows=nearCountryRows(idx), far=(S.nearMode!=='near');
+  function nm(r){ return DS.countries[r.c].name; }
+  rows.sort(function(a,b){ var d=far?b.m-a.m:a.m-b.m; if(d) return d; var x=nm(a), y=nm(b); return x<y?-1:(x>y?1:0); });
+  var h='<div class="it ch"><span class="rk"></span><span class="dot"></span><span class="n">'+esc(_('nearColCountry'))+'</span><small class="cn">'+esc(_('nearColN'))+'</small><small class="av">'+esc(_('nearColAvg'))+'</small></div>';
+  rows.forEach(function(r,k){
+    var col=rgbCss(lutRgb(Math.round(clamp((r.m-lo)/span,0,1)*(NB-1)))), name=prettyName(nm(r));
+    h+='<div class="it" data-nc="'+r.c+'" role="button" tabindex="0"><span class="rk">'+(k+1)+'</span><span class="dot" style="background:'+col+';color:'+col+'"></span><span class="n" title="'+esc(name)+'">'+bdi(esc(name))+'</span><small class="cn">'+nf(r.n)+'</small><small class="av">'+fmtD(r.m)+'</small></div>';
+  });
+  box.innerHTML=h; box.scrollTop=0; box.style.display='block'; $('nearCNote').style.display='block';
+}
+function flyToCountry(c){               // zoom the map to the shown samples of one country (never closer than zoom 7: a one-sample country is not a street map)
+  if(!DS||!showOK||!DS.countries[c]) return;
+  var x0=1,x1=0,y0=1,y1=0,k=0, g=DS.countries[c].idx, s, j, i, x, y;
+  for(s=0;s<g.length;s++) for(j=0;j<g[s].length;j++){ i=g[s][j]; if(!showOK[i]) continue; k++; x=DS.mx[i]; y=DS.my[i]; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(!k) return;
+  var bw=Math.max(x1-x0+0.02,1e-5), bh=Math.max(y1-y0+0.02,1e-5);
+  var z=clamp(Math.min(Math.log(W*0.84/(256*bw))/Math.LN2, Math.log(H*0.84/(256*bh))/Math.LN2),minZ(),7);
+  startFly({z:z,cx:(x0+x1)/2,cy:(y0+y1)/2},false); dirty=true;
+}
 function updateNearList(){
-  var box=$('nearList'), info=$('nearInfo');
-  if(!DS||!DIST||!refCount){ box.style.display='none'; info.style.display='block'; info.textContent=DS?_('nearHint'):_('loadFirst'); return; }
+  var box=$('nearList'), cbox=$('nearCList'), info=$('nearInfo');
+  box.style.display='none'; cbox.style.display='none'; $('nearCNote').style.display='none';
+  if(!DS||!DIST||!refCount){ info.style.display='block'; info.textContent=DS?_('nearHint'):_('loadFirst'); return; }
   var idx=[], lo=Infinity, hi=-Infinity;
   for(var i=0;i<DS.n;i++){ if(showOK[i]&&calcOK[i]&&!isRef[i]&&DIST[i]===DIST[i]){ idx.push(i); if(DIST[i]<lo)lo=DIST[i]; if(DIST[i]>hi)hi=DIST[i]; } }
+  if(!idx.length){ info.style.display='block'; info.textContent=_('noSamples'); return; }
+  var span=hi-lo; if(!(span>0)) span=1;
+  info.style.display='none'; info.textContent='';
+  if(S.nearView==='countries'){ renderNearCountries(idx,lo,span); return; }
   idx.sort(function(a,b){ return S.nearMode==='near'?DIST[a]-DIST[b]:DIST[b]-DIST[a]; });
   idx=idx.slice(0,40);
-  if(!idx.length){ box.style.display='none'; info.style.display='block'; info.textContent=_('noSamples'); return; }
-  var span=hi-lo; if(!(span>0)) span=1;
-  info.style.display='none'; info.textContent=''; box.style.display='block'; box.innerHTML='';
+  box.style.display='block'; box.innerHTML='';
   idx.forEach(function(i,k){
     var col=rgbCss(lutRgb(Math.round(clamp((DIST[i]-lo)/span,0,1)*(NB-1)))), d=document.createElement('div'); d.className='it';
     d.innerHTML='<span class="rk">'+(k+1)+'</span><span class="dot" style="background:'+col+';color:'+col+'"></span><span class="n" title="'+esc(DS.name[i])+'">'+bdi(esc(DS.name[i]))+'</span><small>'+fmtD(DIST[i])+'</small>';
     d.onclick=function(){ flyToSample(i,6); }; box.appendChild(d); });
 }
+$('nvS').addEventListener('click',function(){ setNearView('samples'); });
+$('nvC').addEventListener('click',function(){ setNearView('countries'); });
+$('nearCList').addEventListener('click',function(e){ var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el) flyToCountry(+el.getAttribute('data-nc')); });
+$('nearCList').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el){ e.preventDefault(); flyToCountry(+el.getAttribute('data-nc')); } });
 function refreshCounts(){
   var stat=function(n,k){ return '<div><b>'+nf(n)+'</b><span>'+esc(k)+'</span></div>'; };
   if(!DS){ $('dataStat').innerHTML=stat(0,_('stSamples'))+stat(0,_('stCountries'))+(SITE?'':stat(0,_n('stFile',0))); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
