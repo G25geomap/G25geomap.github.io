@@ -15,7 +15,7 @@
 <meta property="og:title" content="G25 GeoMap – Free G25 genetic distance map in your browser">
 <meta property="og:description" content="Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.">
 <meta property="og:url" content="https://g25geomap.github.io/">
-<meta property="og:image" content="https://g25geomap.github.io/assets/og-image.png?v=648a61a9a6">
+<meta property="og:image" content="https://g25geomap.github.io/assets/og-image.png?v=ab709e40cc">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -24,6 +24,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="ko_KR">
@@ -31,8 +32,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="G25 GeoMap – Free G25 genetic distance map in your browser">
 <meta name="twitter:description" content="Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.">
-<meta name="twitter:image" content="https://g25geomap.github.io/assets/og-image.png?v=648a61a9a6">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "G25 GeoMap", "url": "https://g25geomap.github.io/", "description": "Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "fa", "zh-Hans", "es", "fr", "de", "ar", "ja", "ko", "it"], "isAccessibleForFree": true, "image": "https://g25geomap.github.io/assets/og-image.png?v=648a61a9a6", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta name="twitter:image" content="https://g25geomap.github.io/assets/og-image.png?v=ab709e40cc">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "G25 GeoMap", "url": "https://g25geomap.github.io/", "description": "Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "fa", "zh-Hans", "es", "fr", "de", "ru", "ar", "ja", "ko", "it"], "isAccessibleForFree": true, "image": "https://g25geomap.github.io/assets/og-image.png?v=ab709e40cc", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <style>
 :root{
   --font:Inter,"SF Pro Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -1199,7 +1200,7 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"001b50495f"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5ebefa6485"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ce6ba0a66a"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"b343cc973f"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"659c3c8015"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"4df32556b3"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"bcbd905233"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"4d982354f2"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"001b50495f"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5ebefa6485"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ce6ba0a66a"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"b343cc973f"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"9ca578e579"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"659c3c8015"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"4df32556b3"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"bcbd905233"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"4d982354f2"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -2285,11 +2286,11 @@ $('nearCList').addEventListener('keydown',function(e){
   var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el){ e.preventDefault(); flyToCountry(+el.getAttribute('data-nc')); } });
 function refreshCounts(){
   var stat=function(n,k){ return '<div><b>'+nf(n)+'</b><span>'+esc(k)+'</span></div>'; };
-  if(!DS){ $('dataStat').innerHTML=stat(0,_('stSamples'))+stat(0,_('stCountries'))+(SITE?'':stat(0,_n('stFile',0))); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
+  if(!DS){ $('dataStat').innerHTML=stat(0,_n('stSamples',0))+stat(0,_n('stCountries',0))+(SITE?'':stat(0,_n('stFile',0))); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
   var m=0,h=0, pc={}; for(var i=0;i<DS.n;i++){ if(DS.hist[i]) h++; else m++; pc[DS.prefix[i]]=(pc[DS.prefix[i]]||0)+1; }
   $('cModern').textContent=nf(m); $('cHist').textContent=nf(h);
-  $('dataStat').innerHTML=stat(DS.n,_('stSamples'))+stat(DS.countries.length,_('stCountries'))+(SITE?'':stat(FILES.length,_n('stFile',FILES.length)));
-  $('sub').textContent=nf(DS.n)+' '+_('stSamples')+' · '+nf(DS.countries.length)+' '+_('stCountries');
+  $('dataStat').innerHTML=stat(DS.n,_n('stSamples',DS.n))+stat(DS.countries.length,_n('stCountries',DS.countries.length))+(SITE?'':stat(FILES.length,_n('stFile',FILES.length)));
+  $('sub').textContent=nf(DS.n)+' '+_n('stSamples',DS.n)+' · '+nf(DS.countries.length)+' '+_n('stCountries',DS.countries.length);
   var fh=''; if(!SITE) FILES.forEach(function(f){ fh+='<div class="frow"><span class="fn" title="'+esc(f.name)+'">'+bdi(esc(f.name))+'</span><span class="fs">'+nf(f.rows.length)+' '+esc(_('rowsTxt'))+'</span></div>'; }); $('dataFiles').innerHTML=fh;
   var rows='';
   Object.keys(pc).sort().forEach(function(p){ var st=srcState(p);
@@ -3111,7 +3112,7 @@ window.__g25={get refView(){return refView;},get refDown(){return refDown;},get 
 <noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#222;background:#fff">
 <h1>G25 GeoMap</h1>
 <p>G25 GeoMap is a free tool that colors a world map by Global25 (G25) genetic distance from the samples you choose. It needs JavaScript; everything runs in your browser.</p>
-<p><a href="about.html" lang="en" hreflang="en">About &amp; how it works</a> &middot; <a href="about-fa.html" lang="fa" hreflang="fa">فارسی</a> &middot; <a href="about-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> &middot; <a href="about-es.html" lang="es" hreflang="es">Español</a> &middot; <a href="about-fr.html" lang="fr" hreflang="fr">Français</a> &middot; <a href="about-de.html" lang="de" hreflang="de">Deutsch</a> &middot; <a href="about-ar.html" lang="ar" hreflang="ar">العربية</a> &middot; <a href="about-ja.html" lang="ja" hreflang="ja">日本語</a> &middot; <a href="about-ko.html" lang="ko" hreflang="ko">한국어</a> &middot; <a href="about-it.html" lang="it" hreflang="it">Italiano</a></p>
+<p><a href="about.html" lang="en" hreflang="en">About &amp; how it works</a> &middot; <a href="about-fa.html" lang="fa" hreflang="fa">فارسی</a> &middot; <a href="about-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> &middot; <a href="about-es.html" lang="es" hreflang="es">Español</a> &middot; <a href="about-fr.html" lang="fr" hreflang="fr">Français</a> &middot; <a href="about-de.html" lang="de" hreflang="de">Deutsch</a> &middot; <a href="about-ru.html" lang="ru" hreflang="ru">Русский</a> &middot; <a href="about-ar.html" lang="ar" hreflang="ar">العربية</a> &middot; <a href="about-ja.html" lang="ja" hreflang="ja">日本語</a> &middot; <a href="about-ko.html" lang="ko" hreflang="ko">한국어</a> &middot; <a href="about-it.html" lang="it" hreflang="it">Italiano</a></p>
 </div></noscript>
 </body>
 </html>
