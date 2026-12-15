@@ -528,7 +528,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
       <summary><span class="ic"><svg class="i"><use href="#i-filter"/></svg></span><span class="t" data-i18n="cardFilters">Sample filters</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
         <label class="sw"><span class="tx"><span data-i18n="fModern">Modern samples</span> <span class="cnt" id="cModern">0</span></span><input type="checkbox" id="fModern" checked><span class="tk"></span></label>
-        <label class="sw"><span class="tx"><span data-i18n="fHist">Historical samples</span> <span class="cnt" id="cHist">0</span></span><input type="checkbox" id="fHist" checked><span class="tk"></span></label>
+        <label class="sw"><span class="tx"><span data-i18n="fHist">Ancient samples</span> <span class="cnt" id="cHist">0</span></span><input type="checkbox" id="fHist" checked><span class="tk"></span></label>
         <div class="sep"></div>
         <div class="th2" data-i18n="srcPrefix">Source prefix</div>
         <div id="srcTab"></div>
@@ -617,7 +617,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
       <div class="uphead"><h2 data-i18n="upTitle">Load your samples</h2><p data-i18n-html="upIntro"></p></div>
       <div class="upbody">
         <div id="drop"><svg class="i" style="stroke-width:1.5"><use href="#i-cloud"/></svg><b data-i18n="dropTitle">Drop files here, or click to browse</b><span><bdi dir="ltr">.txt / .csv</bdi> &middot; <span data-i18n="dropSub"></span></span></div>
-        <code class="fmt" dir="ltr">moriopoulos_historical_Hungary_Early_Medieval_Avar_(n=2)_47.1_19.5, 0.12, 0.08, &hellip; (25 values)</code>
+        <code class="fmt" dir="ltr">moriopoulos_ancient_Hungary_Early_Medieval_Avar_(n=2)_47.1_19.5, 0.12, 0.08, &hellip; (25 values)</code>
         <input type="file" id="fileinp" multiple accept=".txt,.csv,.tsv,text/plain" style="display:none">
         <div class="files" id="flist"></div>
         <div class="help" id="upMsg" style="margin-top:12px"></div>
@@ -757,7 +757,7 @@ var LANGS={
    "clickSelSub": "Click = only that sample · Ctrl / ⌘ / Shift + click = add or remove",
    "cardFilters": "Sample filters",
    "fModern": "Modern samples",
-   "fHist": "Historical samples",
+   "fHist": "Ancient samples",
    "srcPrefix": "Source prefix",
    "filterHelp": "A group that is switched off is hidden and left out of the calculation — except the samples ticked in the <b>Sample</b> panel: they always stay shown and used, however they were ticked (one by one, or through a country or subset). Ticking a whole country or subset ticks <b>all</b> of its samples, whatever the filters say. Outliers and low-res samples (names with <b>_O</b>, <b>O1</b>… or <b>low_res</b>) appear only when you tick them.",
    "cardScale": "Color scale",
@@ -826,7 +826,7 @@ var LANGS={
    "tMapReady": "Map ready — {n} samples",
    "tLoadFirst": "Load data first",
    "tPngFail": "Could not save the PNG: {e}",
-   "tagHist": "Historical",
+   "tagHist": "Ancient",
    "tagModern": "Modern",
    "tagOutlier": "Outlier",
    "tagLow": "Low-res",
@@ -844,9 +844,9 @@ var LANGS={
    "selCount_other": "<b>{n}</b> samples selected",
    "selCountries_one": " · {n} country",
    "selCountries_other": " · {n} countries",
-   "tipTickCountry": "Tick the whole country (all its modern + historical samples)",
+   "tipTickCountry": "Tick the whole country (all its modern + ancient samples)",
    "subM": "Modern",
-   "subH": "Historical",
+   "subH": "Ancient",
    "subO": "Outliers / Low-res",
    "subOs": "Outlier / Low-res",
    "offUnlessTicked": "off unless ticked",
@@ -941,7 +941,7 @@ var LANGS={
    "tour3t": "3 · Read the map",
    "tour3b": "Colors run from nearest to farthest, as the legend shows. Hover a point to see its name and distance, scroll to zoom and drag to move. Points stay grey until you tick something.",
    "tour4t": "4 · Filter what is shown",
-   "tour4b": "Show or hide modern and historical samples, and filter by source prefix. Samples you ticked always stay visible and keep counting, whatever the filters say.",
+   "tour4b": "Show or hide modern and ancient samples, and filter by source prefix. Samples you ticked always stay visible and keep counting, whatever the filters say.",
    "tour5t": "5 · Color scale and look",
    "tour5b": "Choose a linear or rank scale and raw or ×100 distances, and let the scale adapt to what is on screen while you zoom. Under <b>Appearance</b> you can change the marker size, opacity and the base map.",
    "tour6t": "6 · Closest and farthest",
@@ -989,7 +989,7 @@ var LANGS={
    "clickSelSub": "کلیک = فقط همان نمونه · Ctrl / ⌘ / Shift + کلیک = افزودن یا برداشتن",
    "cardFilters": "فیلتر نمونه‌ها",
    "fModern": "نمونه‌های مدرن",
-   "fHist": "نمونه‌های تاریخی",
+   "fHist": "نمونه‌های باستانی",
    "srcPrefix": "پیشوند منبع",
    "filterHelp": "گروهی که خاموش است روی نقشه پنهان می‌شود و در محاسبه نمی‌آید — به‌جز نمونه‌هایی که در بخش <b>نمونه</b> تیک خورده‌اند: آن‌ها همیشه نمایش داده می‌شوند و در محاسبه می‌مانند، فرقی نمی‌کند چطور تیک خورده باشند (تکی، یا از راه کشور و زیرمجموعه). تیک‌زدن یک کشور یا زیرمجموعه، <b>همه‌ی</b> نمونه‌هایش را تیک می‌زند، فارغ از فیلترها. نمونه‌های Outlier و low-res (نام‌هایی با <bdi><b>_O</b></bdi>، <bdi><b>O1</b></bdi> و … یا <bdi><b>low_res</b></bdi>) فقط وقتی دیده می‌شوند که خودتان تیکشان بزنید.",
    "cardScale": "مقیاس رنگ",
@@ -1058,7 +1058,7 @@ var LANGS={
    "tMapReady": "نقشه آماده است — {n} نمونه",
    "tLoadFirst": "ابتدا داده‌ها را بارگذاری کنید",
    "tPngFail": "ذخیره‌ی PNG ممکن نشد: {e}",
-   "tagHist": "تاریخی",
+   "tagHist": "باستانی",
    "tagModern": "مدرن",
    "tagOutlier": "Outlier",
    "tagLow": "Low-res",
@@ -1076,9 +1076,9 @@ var LANGS={
    "selCount_other": "<b>{n}</b> نمونه انتخاب شده",
    "selCountries_one": " · {n} کشور",
    "selCountries_other": " · {n} کشور",
-   "tipTickCountry": "تیک‌زدن کل کشور (همه‌ی نمونه‌های مدرن + تاریخی‌اش)",
+   "tipTickCountry": "تیک‌زدن کل کشور (همه‌ی نمونه‌های مدرن + باستانی‌اش)",
    "subM": "مدرن",
-   "subH": "تاریخی",
+   "subH": "باستانی",
    "subO": "Outlier / Low-res",
    "subOs": "Outlier / Low-res",
    "offUnlessTicked": "فقط با تیک‌زدن",
@@ -1173,7 +1173,7 @@ var LANGS={
    "tour3t": "3 · خواندن نقشه",
    "tour3b": "رنگ‌ها از نزدیک‌ترین تا دورترین است، مطابق راهنمای رنگ. نشانگر را روی یک نقطه ببرید تا نام و فاصله‌اش را ببینید؛ با چرخ ماوس بزرگ‌نمایی کنید و با کشیدن جابه‌جا شوید. تا وقتی چیزی را تیک نزده‌اید، نقطه‌ها خاکستری می‌مانند.",
    "tour4t": "4 · فیلتر نمایش",
-   "tour4b": "نمونه‌های مدرن و تاریخی را نشان یا پنهان کنید و بر اساس پیشوند منبع فیلتر کنید. نمونه‌های تیک‌خورده، هر فیلتری که باشد، نمایش داده می‌شوند و در محاسبه می‌مانند.",
+   "tour4b": "نمونه‌های مدرن و باستانی را نشان یا پنهان کنید و بر اساس پیشوند منبع فیلتر کنید. نمونه‌های تیک‌خورده، هر فیلتری که باشد، نمایش داده می‌شوند و در محاسبه می‌مانند.",
    "tour5t": "5 · مقیاس رنگ و ظاهر",
    "tour5b": "مقیاس خطی یا رتبه‌ای و فاصله‌ی خام یا ×100 را انتخاب کنید و بگذارید مقیاس هنگام بزرگ‌نمایی با نقطه‌های روی صفحه تطبیق پیدا کند. در بخش <b>ظاهر</b> اندازه‌ی نقطه، شفافیت و نقشه‌ی پایه را عوض کنید.",
    "tour6t": "6 · نزدیک‌ترین و دورترین",
@@ -1200,7 +1200,7 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"001b50495f"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5ebefa6485"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ce6ba0a66a"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"b343cc973f"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"9ca578e579"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"659c3c8015"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"4df32556b3"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"bcbd905233"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"4d982354f2"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"7d3e7135cf"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"d0baa2fc5d"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"848c06421d"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"03b60c32d7"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"6d6f0791dd"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"251c158313"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"1e8ec0bb9b"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"6cdafd02fa"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"7b5f8310bc"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -1321,10 +1321,12 @@ function parseText(text){
     }
     if(ci<0){ noCoord++; continue; }
     var nt=toks.slice(0,ci).concat(toks.slice(ci+2));
-    // "historical" may appear anywhere in the sample name, in any capitalization
-    var hist=/historical/i.test(label);
+    // "ancient" may appear anywhere in the sample name, in any capitalization
+    var hist=/ancient/i.test(label);
     // strip metadata tokens before extracting the country, but keep the original name intact
-    var countryTokens=nt.filter(function(t){ return !/^historical$/i.test(t); });
+    var countryTokens=nt.slice(), tagAt=-1;   // only the FIRST "ancient" token is the tag; a later one is part of the population's own name
+    for(var ti=0;ti<countryTokens.length;ti++){ if(/^ancient$/i.test(countryTokens[ti])){ tagAt=ti; break; } }
+    if(tagAt>=0) countryTokens.splice(tagAt,1);
     var prefix='other', prefixIndex=-1;
     for(var pi=0;pi<countryTokens.length;pi++){
       if(/^moriopoulos$/i.test(countryTokens[pi])){ prefix='moriopoulos'; prefixIndex=pi; break; }
@@ -1347,7 +1349,7 @@ function buildDataset(){
     lat:new Float64Array(n),lon:new Float64Array(n),mx:new Float64Array(n),my:new Float64Array(n),vals:new Float32Array(n*25),countries:[]};
   for(var i=0;i<n;i++){
     var r=all[i]; d.name[i]=r.name; d.nameLow[i]=r.name.toLowerCase(); d.prefix[i]=r.prefix||'other'; d.hist[i]=r.hist?1:0; d.outl[i]=r.outl?1:0; d.low[i]=r.low?1:0;
-    d.sub[i]=(r.outl||r.low)?2:(r.hist?1:0);   // 0 modern, 1 historical, 2 outliers / low-res
+    d.sub[i]=(r.outl||r.low)?2:(r.hist?1:0);   // 0 modern, 1 ancient, 2 outliers / low-res
     d.lat[i]=r.lat; d.lon[i]=r.lon; d.mx[i]=mercX(r.lon); d.my[i]=mercY(r.lat);
     if(!(r.country in cmap)){ cmap[r.country]=cnames.length; cnames.push(r.country); }
     d.country[i]=cmap[r.country];
@@ -1416,10 +1418,10 @@ function recomputeDistances(){
 
 // =============== selection model + derived flags
 // Selection = exactly what is ticked in the Sample panel: SEL[i]=1. A ticked sample is ALWAYS shown and used, whatever the filters say.
-// Ticking a country or a subset ticks ALL of its samples, also those the filters (source / modern / historical) currently hide - exactly
+// Ticking a country or a subset ticks ALL of its samples, also those the filters (source / modern / ancient) currently hide - exactly
 // like ticking them one by one; a country tick never includes subset 2 (outliers / low-res) unless the country has nothing else.
 // Filters only decide which UN-ticked samples are shown on the map.
-// Subsets: 0 modern, 1 historical, 2 outliers / low-res.
+// Subsets: 0 modern, 1 ancient, 2 outliers / low-res.
 function srcState(p){ return S.src[p]||(S.src[p]={show:true}); }
 function newSelection(){ SEL=new Uint8Array(DS.n); selVer++; }
 function computeDerived(){
@@ -1718,7 +1720,7 @@ function effSize(){
   var f=Math.min(Math.pow(2,ZG.k*lv),ZG.cap,Math.max(1,ZG.abs/S.size));
   return S.size*Math.pow(2,Math.round(Math.log(f)/Math.LN2*12)/12);
 }
-// =============== sprites: soft glowing discs (modern), crisp discs (historical heads), pins
+// =============== sprites: soft glowing discs (modern), crisp discs (ancient heads), pins
 var spr={key:''};
 var GRAY_DARK=[160,164,174], GRAY_LIGHT=[106,111,124], EXCL_RGB=[176,184,200];   // samples are gray until something is ticked
 function flatRgb(){ return darkMap()?GRAY_DARK:GRAY_LIGHT; }
@@ -1732,7 +1734,7 @@ function makeSoft(rgb){
   g.fillStyle=grad; g.beginPath(); g.arc(m,m,R,0,TWO_PI); g.fill();
   return {c:o.c,w:sz,h:sz,ax:m,ay:m};
 }
-// historical heads: a disc in the full marker size, with a hair-thin white ring and a fainter dark ring drawn OUTSIDE it, so the colour stays
+// ancient heads: a disc in the full marker size, with a hair-thin white ring and a fainter dark ring drawn OUTSIDE it, so the colour stays
 // visible down to 1-3 px (the old 2 px white stroke was centred on the edge and covered the whole disc below ~4 px)
 function makeCrisp(rgb){
   var r=SZ/2, w=clamp(SZ*0.12,0.45,1.1), lw=clamp(SZ*0.1,0.5,1), R=r+w+lw, sz=Math.ceil(R*2+4), o=newCanvas(sz), g=o.g, m=sz/2;
@@ -1833,7 +1835,7 @@ function drawSamples(){
   var span=hi-lo; if(!(span>0)) span=1;
   var useRank=(S.scale==='rank'&&sorted&&sorted.length>1);
   curRange={lo:lo,hi:hi,sorted:sorted,rank:useRank,have:have};
-  // pass 3a: stems of historical samples (thin rectangles, under the heads)
+  // pass 3a: stems of ancient samples (thin rectangles, under the heads)
   var moving=(performance.now()-lastMotion)<150, stride=(moving&&visCount>6000)?Math.ceil(visCount/6000):1;
   thinned=stride>1;
   ctx.globalAlpha=S.alpha;
@@ -2020,14 +2022,15 @@ function SUBN(s){ return _(['subM','subH','subO'][s]); }
 function SUBS(s){ return _(['subM','subH','subOs'][s]); }
 var CHEV='<span class="ch"><svg class="i"><use href="#i-chev"/></svg></span>';
 
-// ----- short sample names for the lists. The country, "historical", the coordinates and the outlier / low-res markers are already
+// ----- short sample names for the lists. The country, "ancient", the coordinates and the outlier / low-res markers are already
 // given by the country and subset rows, so they are left out here (the full name, coordinates and subset stay in the tooltip).
 function shortLabel(i){
-  var toks=DS.name[i].split('_'), pfx=DS.prefix[i], cn=DS.countries[DS.country[i]].name, ct=cn.split('_'), out=[], dropped=false, k, t;
+  var toks=DS.name[i].split('_'), pfx=DS.prefix[i], cn=DS.countries[DS.country[i]].name, ct=cn.split('_'), out=[], dropped=false, tagDone=false, k, t;
   for(k=0;k<toks.length;k++){
     t=toks[k];
     if(!dropped&&pfx!=='other'&&t.toLowerCase()===pfx.toLowerCase()){ dropped=true; continue; }   // the source prefix is shown separately
-    if(/^historical$/i.test(t)||/^o\d*$/i.test(t)||/^outlier$/i.test(t)) continue;                   // "historical" / outlier markers: the subset row says it
+    if(!tagDone&&/^ancient$/i.test(t)){ tagDone=true; continue; }                                 // the "ancient" tag (the first one only): the subset row says it
+    if(/^o\d*$/i.test(t)||/^outlier$/i.test(t)) continue;                                       // outlier markers: the subset row says it
     out.push(t);
   }
   var same=out.length>=ct.length; for(k=0;same&&k<ct.length;k++){ if(out[k]!==ct[k]) same=false; }
@@ -2109,7 +2112,7 @@ function renderTree(){
 }
 function toggleOpen(c){
   if(EXP[c]) EXP[c]=false;
-  else { EXP[c]=true; EXPS[c+'|0']=true; EXPS[c+'|1']=true; EXPS[c+'|2']=false; }   // opening a country lists its modern + historical samples
+  else { EXP[c]=true; EXPS[c+'|0']=true; EXPS[c+'|1']=true; EXPS[c+'|2']=false; }   // opening a country lists its modern + ancient samples
   renderTree();
 }
 function revealCountry(c){
@@ -2439,7 +2442,7 @@ $('btnCsv').addEventListener('click',function(){
   var out=['label,source,country,type,outlier,low_res,lat,lon,distance_raw,nearest_reference'];
   for(var i=0;i<DS.n;i++){
     var d=(DIST&&DIST[i]===DIST[i]&&!isRef[i])?DIST[i].toFixed(6):'';
-    out.push('"'+DS.name[i].replace(/"/g,'""')+'",'+DS.prefix[i]+','+DS.countries[DS.country[i]].name+','+(DS.hist[i]?'historical':'modern')+','+DS.outl[i]+','+DS.low[i]+','+DS.lat[i]+','+DS.lon[i]+','+d+','+((NEAR&&NEAR[i]>=0&&refCount>1)?'"'+DS.name[NEAR[i]].replace(/"/g,'""')+'"':''));
+    out.push('"'+DS.name[i].replace(/"/g,'""')+'",'+DS.prefix[i]+','+DS.countries[DS.country[i]].name+','+(DS.hist[i]?'ancient':'modern')+','+DS.outl[i]+','+DS.low[i]+','+DS.lat[i]+','+DS.lon[i]+','+d+','+((NEAR&&NEAR[i]>=0&&refCount>1)?'"'+DS.name[NEAR[i]].replace(/"/g,'""')+'"':''));
   }
   var b=new Blob(['\uFEFF'+out.join('\n')],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
   a.href=URL.createObjectURL(b); a.download='g25_geomap_distances.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
@@ -2815,7 +2818,7 @@ async function dnWcClick(){
 }
 
 // ---- the built-in dataset: one file that lives on this site, read once when the page opens (nothing is uploaded, nothing is sent anywhere)
-var DATA_URL='data/AllG25_final_prefixed_v7.txt', DATA_NAME='G25 dataset', dataState='idle', dataP=null;   // DATA_NAME is never shown: the website's Data card has no file row
+var DATA_URL='data/AllG25.txt', DATA_NAME='G25 dataset', dataState='idle', dataP=null;   // DATA_NAME is never shown: the website's Data card has no file row
 var dataKey='';                       // the text key of the card that is showing: a language switch while the card is open re-writes it
 function dataUI(kind,key){
   var el=$('dataLoad'); el.className=kind?'show '+kind:''; dataKey=kind?(key||''):'';
