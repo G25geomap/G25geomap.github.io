@@ -518,7 +518,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
       <summary><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span class="t" data-i18n="cardSample">Sample</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
         <div class="help" style="margin-top:0" data-i18n-html="sampleHelp"></div>
-        <div class="inpwrap"><svg class="i"><use href="#i-search"/></svg><input class="inp" type="text" id="refSearch" data-i18n-ph="searchPh" placeholder="Search a sample or a country, e.g. persian tehran" autocomplete="off"></div>
+        <div class="inpwrap"><svg class="i"><use href="#i-search"/></svg><input class="inp" type="text" id="refSearch" data-i18n-ph="searchPh" placeholder="Search a sample or a country, e.g. italian naples" autocomplete="off"></div>
         <div class="list scroll" id="refList"></div>
         <div class="selbar"><button class="selchev open" id="selToggle" data-i18n-title="selToggleTip" title="Show / hide the list of selected samples" aria-expanded="true"><svg class="i"><use href="#i-chev"/></svg></button><span class="t" id="selTxt"></span><button class="btn" id="selClear" disabled data-i18n="btnClear">Clear</button></div>
         <div class="tree scroll" id="selTree" style="display:none"></div>
@@ -752,7 +752,7 @@ var LANGS={
    "btnAddFiles": "Upload or add files",
    "cardSample": "Sample",
    "sampleHelp": "Tick a whole country or single samples. Every other sample is colored by its distance to the <b>nearest ticked sample</b>. With nothing ticked the map is not colored.",
-   "searchPh": "Search a sample or a country, e.g. persian tehran",
+   "searchPh": "Search a sample or a country, e.g. italian naples",
    "btnClear": "Clear",
    "selToggleTip": "Show / hide the list of selected samples",
    "allCountries": "All countries",
@@ -984,7 +984,7 @@ var LANGS={
    "btnAddFiles": "بارگذاری یا افزودن فایل",
    "cardSample": "نمونه",
    "sampleHelp": "یک کشور کامل یا چند نمونه‌ی مشخص را تیک بزنید. هر نمونه‌ی دیگر بر اساس فاصله‌اش تا <b>نزدیک‌ترین نمونه‌ی تیک‌خورده</b> رنگ می‌شود. تا وقتی چیزی تیک نخورده باشد، نقشه رنگی نمی‌شود.",
-   "searchPh": "جست‌وجوی نمونه یا کشور، مثلاً ایرانی تهران",
+   "searchPh": "جست‌وجوی نمونه یا کشور، مثلاً ایتالیایی ناپل",
    "btnClear": "پاک‌کردن",
    "selToggleTip": "نمایش / پنهان‌کردن فهرست انتخاب‌شده‌ها",
    "allCountries": "همه‌ی کشورها",
@@ -1204,7 +1204,7 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"7d3e7135cf"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"d0baa2fc5d"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"848c06421d"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"03b60c32d7"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"b91d823be7"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"6d6f0791dd"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"251c158313"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"1e8ec0bb9b"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"6cdafd02fa"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"7b5f8310bc"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"49728f7be7"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5448404c52"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"c2f415a6de"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"a003703555"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"04679e47a3"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"f6fcbea307"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"5d837a2cc4"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"bf5de1790d"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"ab1e89b42f"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"a3b6209250"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -2926,7 +2926,7 @@ function siteLoadData(){
 function pickDemoCountry(){          // the tour colors the map with one country so that the next steps have something to show
   if(!DS||refCount) return;
   for(var c=0;c<DS.countries.length;c++){
-    if(DS.countries[c].name==='Iran'){ var el=document.querySelector('#tree [data-act="cc"][data-c="'+c+'"]'); if(el) el.click(); return; }
+    if(DS.countries[c].name==='Italy'){ var el=document.querySelector('#tree [data-act="cc"][data-c="'+c+'"]'); if(el) el.click(); return; }
   }
 }
 function tourPick(){ siteLoadData().then(function(){ if(tourOn&&TOUR[tourI].k===2) pickDemoCountry(); }); }
