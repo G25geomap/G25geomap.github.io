@@ -429,6 +429,7 @@ html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}/* Korean words 
 html:lang(ar),html:lang(ur){--font:"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 html.langbusy #langSel{cursor:progress;opacity:.65}
 .row.col .hint{color:var(--muted);font-size:11px;line-height:1.4;margin-top:3px}
+.dmrow{margin:2px 0 10px}
 /* ---------- Closest / farthest: the Samples | Countries switch and the country table ---------- */
 .nseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);padding:3px;border-radius:11px;margin-bottom:8px}
 .nseg button{border:none;background:none;border-radius:8px;padding:7px 6px;cursor:pointer;color:var(--ink-2);font:inherit;font-weight:600;font-size:12.5px;transition:.18s;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -517,7 +518,9 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <details class="card" id="sampleCard" open>
       <summary><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span class="t" data-i18n="cardSample">Sample</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
-        <div class="help" style="margin-top:0" data-i18n-html="sampleHelp"></div>
+        <div class="help" id="sampleHelp" style="margin-top:0" data-i18n-html="sampleHelp"></div>
+        <div class="row col dmrow"><span class="lab" data-i18n="distModeLab">Distance to the ticked samples</span>
+          <select class="sel" id="distMode"><option value="near" data-i18n="dmNear">Nearest ticked sample</option><option value="avg" data-i18n="dmAvg">Average of all ticked samples</option></select></div>
         <div class="inpwrap"><svg class="i"><use href="#i-search"/></svg><input class="inp" type="text" id="refSearch" data-i18n-ph="searchPh" placeholder="Search a sample or a country, e.g. italian naples" autocomplete="off"></div>
         <div class="list scroll" id="refList"></div>
         <div class="selbar"><button class="selchev open" id="selToggle" data-i18n-title="selToggleTip" title="Show / hide the list of selected samples" aria-expanded="true"><svg class="i"><use href="#i-chev"/></svg></button><span class="t" id="selTxt"></span><button class="btn" id="selClear" disabled data-i18n="btnClear">Clear</button></div>
@@ -712,12 +715,13 @@ var BASEMAPS={
 };
 
 // =============== state
-var S={showModern:true,showHist:true,src:{},dyn:false,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near',nearView:'samples'};
+var S={showModern:true,showHist:true,src:{},dyn:false,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near',nearView:'samples',distMode:'near'};
 var DS=null, FILES=[];
 var W=0,H=0,dpr=1,dirty=true;
 var view={z:2,cx:0.5,cy:0.5};
 var zoomAnim=null, fly=null, lastT=0;
 var showOK=null, calcOK=null, filtOK=null, isRef=null, DIST=null, NEAR=null, ORDER=null;
+var DAVG=false;      // true when DIST holds the AVERAGE distance to the ticked samples (2 or more); false = distance to the nearest one (or to the only one)
 var SEL=null, refCount=0, selVer=0, GT=null, GE=null, EXP={}, EXPS={}, SEXP={}, SEXPS={}, LABI=[], LABG={};
 var SX=null,SY=null,HX=null,HY=null,VIS=null,OFX=null,OFY=null;
 var staticRange=null, staticSorted=null;
@@ -752,6 +756,10 @@ var LANGS={
    "btnAddFiles": "Upload or add files",
    "cardSample": "Sample",
    "sampleHelp": "Tick a whole country or single samples. Every other sample is colored by its distance to the <b>nearest ticked sample</b>. With nothing ticked the map is not colored.",
+   "distModeLab": "Distance to the ticked samples",
+   "dmNear": "Nearest ticked sample",
+   "dmAvg": "Average of all ticked samples",
+   "sampleHelpAvg": "Tick a whole country or single samples. Every other sample is colored by its <b>average distance to all ticked samples</b> — distances of 0.1, 0.2 and 0.3, for example, give 0.2. With nothing ticked the map is not colored.",
    "searchPh": "Search a sample or a country, e.g. italian naples",
    "btnClear": "Clear",
    "selToggleTip": "Show / hide the list of selected samples",
@@ -838,6 +846,7 @@ var LANGS={
    "tipCountry": "Country",
    "tipLoc": "Location",
    "tipDist": "Distance",
+   "tipDistAvg": "Average distance",
    "tipNotUsed": "(not used in calculations)",
    "tipNearestRef": "Nearest reference",
    "tipOverlap": "+{n} overlapping",
@@ -878,6 +887,7 @@ var LANGS={
    "legRank": " · rank",
    "refFrom": "From {name}",
    "refTo": "To the nearest of {n} samples in {list}{more}",
+   "refToAvg": "Average distance to {n} samples in {list}{more}",
    "refMore": " +{k} more",
    "btnHelp": "Guide",
    "btnHelpTip": "Show the guided tour",
@@ -984,6 +994,10 @@ var LANGS={
    "btnAddFiles": "بارگذاری یا افزودن فایل",
    "cardSample": "نمونه",
    "sampleHelp": "یک کشور کامل یا چند نمونه‌ی مشخص را تیک بزنید. هر نمونه‌ی دیگر بر اساس فاصله‌اش تا <b>نزدیک‌ترین نمونه‌ی تیک‌خورده</b> رنگ می‌شود. تا وقتی چیزی تیک نخورده باشد، نقشه رنگی نمی‌شود.",
+   "distModeLab": "فاصله تا نمونه‌های تیک‌خورده",
+   "dmNear": "نزدیک‌ترین نمونه‌ی تیک‌خورده",
+   "dmAvg": "میانگین همه‌ی نمونه‌های تیک‌خورده",
+   "sampleHelpAvg": "یک کشور کامل یا چند نمونه‌ی مشخص را تیک بزنید. هر نمونه‌ی دیگر بر اساس <b>میانگین فاصله‌اش تا همه‌ی نمونه‌های تیک‌خورده</b> رنگ می‌شود — مثلاً فاصله‌های 0.1 و 0.2 و 0.3 میانگین 0.2 می‌دهند. تا وقتی چیزی تیک نخورده باشد، نقشه رنگی نمی‌شود.",
    "searchPh": "جست‌وجوی نمونه یا کشور، مثلاً ایتالیایی ناپل",
    "btnClear": "پاک‌کردن",
    "selToggleTip": "نمایش / پنهان‌کردن فهرست انتخاب‌شده‌ها",
@@ -1070,6 +1084,7 @@ var LANGS={
    "tipCountry": "کشور",
    "tipLoc": "مختصات",
    "tipDist": "فاصله",
+   "tipDistAvg": "میانگین فاصله",
    "tipNotUsed": "(در محاسبه استفاده نشده)",
    "tipNearestRef": "نزدیک‌ترین مرجع",
    "tipOverlap": "+{n} نمونه‌ی هم‌پوشان",
@@ -1110,6 +1125,7 @@ var LANGS={
    "legRank": " · رتبه‌ای",
    "refFrom": "از {name}",
    "refTo": "تا نزدیک‌ترین نمونه از میان {n} نمونه در {list}{more}",
+   "refToAvg": "میانگین فاصله تا {n} نمونه در {list}{more}",
    "refMore": " و {k} مورد دیگر",
    "btnHelp": "راهنما",
    "btnHelpTip": "نمایش راهنمای گام‌به‌گام",
@@ -1204,7 +1220,7 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"49728f7be7"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"5448404c52"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"c2f415a6de"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"a003703555"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"04679e47a3"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"f6fcbea307"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"5d837a2cc4"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"bf5de1790d"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"ab1e89b42f"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"a3b6209250"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"045af6b444"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"1b79ab7c2a"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"09e925b5a5"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"deb37e9c5e"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"be3cedf1f2"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"34ff486fd5"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"9582568eb4"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"28fdef3000"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"6a245353c1"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"6afbf44bef"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -1450,46 +1466,63 @@ var CORE_SRC=[
  '   for(;k<25;k++){var t=V[b+k]-V[o+k];s+=t*t;if(s>=best)break;}',
  '   if(k===25&&s<best){best=s;bj=refs[r];}}',
  '  d[i]=best===Infinity?NaN:Math.sqrt(best);nr[i]=bj;}',
- ' return {d:d,nr:nr};}'
+ ' return {d:d,nr:nr};}',
+ 'function avgPart(refs,d,i0,i1){var R=refs.length;',                                   // mean of the (not squared) distances to every ref, for the samples i0 .. i1-1
+ ' for(var i=i0;i<i1;i++){var tot=0,b=i*25;',
+ '  for(var r=0;r<R;r++){var o=refs[r]*25,s=0;',
+ '   for(var k=0;k<25;k++){var t=V[b+k]-V[o+k];s+=t*t;}',
+ '   tot+=Math.sqrt(s);}',
+ '  d[i]=tot/R;}}',
+ 'function avgd(refs){var d=new Float32Array(N);avgPart(refs,d,0,N);return d;}'
 ].join('\n');
 var worker=null, core=null, jobId=0;
 function initEngine(){
   try{
-    var src=CORE_SRC+'\nonmessage=function(e){var m=e.data;if(m.t==="init"){init(m.v,m.n);postMessage({t:"ready"});}'+
-      'else if(m.t==="one"){var d=one(m.ref);postMessage({t:"res",id:m.id,d:d,nr:null},[d.buffer]);}'+
-      'else if(m.t==="set"){var r=setd(m.refs);postMessage({t:"res",id:m.id,d:r.d,nr:r.nr},[r.d.buffer,r.nr.buffer]);}};';
+    // the average is cut into slices (about 2 million sample pairs each) so that a newer message (another selection) can stop an old, slow job
+    var src=CORE_SRC+'\nvar latest=0;'+
+      'function avgJob(id,refs){var d=new Float32Array(N),i=0,per=Math.max(1,Math.floor(2000000/refs.length));'+
+      'function step(){if(id!==latest)return;var j=Math.min(N,i+per);avgPart(refs,d,i,j);i=j;if(i<N)setTimeout(step,0);else postMessage({t:"res",id:id,d:d,nr:null,avg:1},[d.buffer]);}step();}'+
+      'onmessage=function(e){var m=e.data;if(m.t==="init"){init(m.v,m.n);postMessage({t:"ready"});}'+
+      'else if(m.t==="one"){latest=m.id;var d=one(m.ref);postMessage({t:"res",id:m.id,d:d,nr:null},[d.buffer]);}'+
+      'else if(m.t==="set"){latest=m.id;var r=setd(m.refs);postMessage({t:"res",id:m.id,d:r.d,nr:r.nr},[r.d.buffer,r.nr.buffer]);}'+
+      'else if(m.t==="avg"){latest=m.id;avgJob(m.id,m.refs);}'+
+      'else if(m.t==="stop"){latest=m.id;}};';
     var url=URL.createObjectURL(new Blob([src],{type:'application/javascript'}));
     worker=new Worker(url);
     worker.onmessage=function(e){ var m=e.data; if(m.t==='res') onResult(m); };
-    worker.onerror=function(){ worker=null; core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd};')(); if(DS) core.init(DS.vals,DS.n); recomputeDistances(); };
+    worker.onerror=function(){ worker=null; core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd,avgd:avgd};')(); if(DS) core.init(DS.vals,DS.n); recomputeDistances(); };
     if(DS) worker.postMessage({t:'init',v:DS.vals.slice(),n:DS.n});
-  }catch(err){ worker=null; core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd};')(); if(DS) core.init(DS.vals,DS.n); }
+  }catch(err){ worker=null; core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd,avgd:avgd};')(); if(DS) core.init(DS.vals,DS.n); }
 }
 function sendInit(){
   if(worker){ worker.postMessage({t:'init',v:DS.vals.slice(),n:DS.n}); }
-  else { if(!core) core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd};')(); core.init(DS.vals,DS.n); }
+  else { if(!core) core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd,avgd:avgd};')(); core.init(DS.vals,DS.n); }
 }
 function setBusy(b){ $('busy').style.display=b?'block':'none'; }
 function onResult(m){
   if(m.id!==jobId) return;
   setBusy(false);
-  DIST=m.d; NEAR=m.nr; afterDistances();
+  DIST=m.d; NEAR=m.nr; DAVG=!!m.avg; afterDistances();
 }
 function recomputeDistances(){
   if(!DS||!SEL) return;
   computeDerived(); updateSelUI();
   var id=++jobId;
-  if(!refCount){ DIST=null; NEAR=null; setBusy(false); afterDistances(); return; }
+  if(!refCount){ DIST=null; NEAR=null; DAVG=false; if(worker) worker.postMessage({t:'stop',id:id}); setBusy(false); afterDistances(); return; }
   var refs=[]; for(var i=0;i<DS.n;i++){ if(isRef[i]) refs.push(i); }
   setBusy(true);
   if(refs.length===1){
     var r1=refs[0];
     if(worker) worker.postMessage({t:'one',id:id,ref:r1});
-    else setTimeout(function(){ if(id!==jobId) return; setBusy(false); DIST=core.one(r1); NEAR=null; afterDistances(); },10);
+    else setTimeout(function(){ if(id!==jobId) return; setBusy(false); DIST=core.one(r1); NEAR=null; DAVG=false; afterDistances(); },10);
+  } else if(S.distMode==='avg'){       // average distance to all ticked samples (with only one ticked sample both modes give the same numbers)
+    var rv=Int32Array.from(refs);
+    if(worker) worker.postMessage({t:'avg',id:id,refs:rv});
+    else setTimeout(function(){ if(id!==jobId) return; var dv=core.avgd(rv); setBusy(false); DIST=dv; NEAR=null; DAVG=true; afterDistances(); },10);
   } else {
     var ra=Int32Array.from(refs);
     if(worker) worker.postMessage({t:'set',id:id,refs:ra});
-    else setTimeout(function(){ if(id!==jobId) return; var r=core.setd(ra); setBusy(false); DIST=r.d; NEAR=r.nr; afterDistances(); },10);
+    else setTimeout(function(){ if(id!==jobId) return; var r=core.setd(ra); setBusy(false); DIST=r.d; NEAR=r.nr; DAVG=false; afterDistances(); },10);
   }
 }
 
@@ -1863,12 +1896,12 @@ function refDescription(){
   for(i=0;i<DS.n;i++){ if(isRef[i]){ c=DS.country[i]; if(!(c in cnt)){ cnt[c]=0; keys.push(c); } cnt[c]++; } }
   keys.sort(function(a,b){ return cnt[b]-cnt[a]; });
   var names=keys.slice(0,3).map(function(k){ return isoN(ctryName(k)+(keys.length>1?' ('+cnt[k]+')':'')); });
-  return _('refTo',{n:nf(refCount),list:names.join(isRtl()?'\u060C ':', '),more:keys.length>3?_('refMore',{k:keys.length-3}):''});
+  return _(DAVG?'refToAvg':'refTo',{n:nf(refCount),list:names.join(isRtl()?'\u060C ':', '),more:keys.length>3?_('refMore',{k:keys.length-3}):''});
 }
 function updateLegend(have,lo,hi){
   var lg=$('legend');
   if(DIST&&refCount>0&&have){
-    var lkey=lo+'|'+hi+'|'+S.unit+'|'+S.dyn+'|'+S.scale+'|'+selVer+'|'+LANG;
+    var lkey=lo+'|'+hi+'|'+S.unit+'|'+S.dyn+'|'+S.scale+'|'+selVer+'|'+LANG+'|'+(DAVG?'a':'n');
     if(lkey!==lastLegend){ lastLegend=lkey;
       $('legMin').textContent=fmtD(lo); $('legMax').textContent=fmtD(hi);
       $('legT').textContent=(S.dyn?_('legVis'):_('legAll'))+(S.scale==='rank'?_('legRank'):'');
@@ -2074,7 +2107,7 @@ function doHover(){
   h+='</div><div class="kv"><span>'+esc(_('tipCountry'))+'</span><b>'+bdn(esc(ctryName(DS.country[i])))+'</b></div>';
   h+='<div class="kv"><span>'+esc(_('tipLoc'))+'</span><b dir="ltr">'+DS.lat[i].toFixed(4)+', '+DS.lon[i].toFixed(4)+'</b></div>';
   if(DIST&&!isRef[i]&&DIST[i]===DIST[i]){
-    h+='<div class="dist"><span class="dot" style="background:'+(calcOK[i]?distColor(DIST[i]):'#b0b8c8')+'"></span><span>'+esc(_('tipDist'))+' <b>'+fmtD(DIST[i])+'</b>'+(calcOK[i]?'':' <span style="color:var(--muted)">'+esc(_('tipNotUsed'))+'</span>')+'</span></div>';
+    h+='<div class="dist"><span class="dot" style="background:'+(calcOK[i]?distColor(DIST[i]):'#b0b8c8')+'"></span><span>'+esc(_(DAVG?'tipDistAvg':'tipDist'))+' <b>'+fmtD(DIST[i])+'</b>'+(calcOK[i]?'':' <span style="color:var(--muted)">'+esc(_('tipNotUsed'))+'</span>')+'</span></div>';
     if(refCount>1&&NEAR&&NEAR[i]>=0) h+='<div class="more'+(LV?' l':'')+'">'+esc(_('tipNearestRef'))+': '+bdn(esc(dispFull(NEAR[i])))+'</div>';
   }
   if(ids.length>1){ h+='<div class="more"><b>'+esc(_('tipOverlap',{n:ids.length-1}))+'</b></div>'; for(var k=1;k<Math.min(ids.length,6);k++){ h+='<div class="more'+(LV?' l':'')+'">• '+bdn(esc(dispFull(ids[k])))+(DIST&&DIST[ids[k]]===DIST[ids[k]]&&!isRef[ids[k]]?'  ['+fmtD(DIST[ids[k]])+']':'')+'</div>'; } if(ids.length>6) h+='<div class="more">…</div>'; }
@@ -2311,7 +2344,8 @@ $('refSearch').addEventListener('keydown',function(e){ if(e.key==='Escape'){ $('
 
 // ----- Closest / farthest: the samples, or the countries ranked by the average distance of their samples
 // Which samples count is the same for both views: shown on the map, used in the calculation, not ticked themselves, with a distance.
-// A country's value is the plain mean of the distances of those samples (the distance of a sample is the one to its nearest ticked sample).
+// A country's value is the plain mean of the distances of those samples (the distance of a sample is the one to its nearest ticked sample,
+// or the average of its distances to all ticked samples when that option is chosen).
 function setNearView(v){
   S.nearView=(v==='countries')?'countries':'samples';
   var c=(S.nearView==='countries');
@@ -2417,6 +2451,14 @@ $('refLabels').addEventListener('change',function(){
   dirty=true; });
 $('clickSel').addEventListener('change',function(){ S.clickSel=$('clickSel').checked; });
 $('nearMode').addEventListener('change',function(){ S.nearMode=$('nearMode').value; updateNearList(); });
+// How the distance to the ticked samples is counted: to the nearest one (default) or as the average of the distances to all of them.
+// The help text of the Sample card follows the choice; the numbers are recomputed (in the worker) and every list, the legend, PNG and CSV read them from DIST.
+function setDistMode(m){
+  S.distMode=(m==='avg')?'avg':'near'; $('distMode').value=S.distMode;
+  var k=(S.distMode==='avg')?'sampleHelpAvg':'sampleHelp', e=$('sampleHelp'); e.setAttribute('data-i18n-html',k); e.innerHTML=_(k);
+  lastLegend=''; recomputeDistances();
+}
+$('distMode').addEventListener('change',function(){ setDistMode($('distMode').value); });
 $('btnFit').addEventListener('click',function(){ fitAll(false); });
 $('btnTheme').addEventListener('click',function(){ applyTheme(theme==='dark'?'light':'dark',true); });
 $('btnSide').addEventListener('click',function(){ $('side').classList.toggle('collapsed'); setTimeout(resize,300); });
@@ -2520,10 +2562,11 @@ $('btnPng').addEventListener('click',function(){
 });
 $('btnCsv').addEventListener('click',function(){
   if(!DS){ toast(_('tLoadFirst'),true); return; }
-  var out=['label,source,country,type,outlier,low_res,lat,lon,distance_raw,nearest_reference'+(LV?',label_'+LV.code+',country_'+LV.code+',nearest_reference_'+LV.code:'')];   // with a names file: the same columns first, then the names in that language
+  var av=!!(DAVG&&DIST);   // average distances: the column says so and there is no "nearest reference" to name
+  var out=['label,source,country,type,outlier,low_res,lat,lon,'+(av?'average_distance_raw':'distance_raw,nearest_reference')+(LV?',label_'+LV.code+',country_'+LV.code+(av?'':',nearest_reference_'+LV.code):'')];   // with a names file: the same columns first, then the names in that language
   for(var i=0;i<DS.n;i++){
     var d=(DIST&&DIST[i]===DIST[i]&&!isRef[i])?DIST[i].toFixed(6):'';
-    out.push('"'+DS.name[i].replace(/"/g,'""')+'",'+DS.prefix[i]+','+DS.countries[DS.country[i]].name+','+(DS.hist[i]?'ancient':'modern')+','+DS.outl[i]+','+DS.low[i]+','+DS.lat[i]+','+DS.lon[i]+','+d+','+((NEAR&&NEAR[i]>=0&&refCount>1)?'"'+DS.name[NEAR[i]].replace(/"/g,'""')+'"':'')+(LV?','+csvQ(LV.names[i])+','+csvQ(LV.cname[DS.country[i]])+','+((NEAR&&NEAR[i]>=0&&refCount>1)?csvQ(LV.names[NEAR[i]]):''):''));
+    out.push('"'+DS.name[i].replace(/"/g,'""')+'",'+DS.prefix[i]+','+DS.countries[DS.country[i]].name+','+(DS.hist[i]?'ancient':'modern')+','+DS.outl[i]+','+DS.low[i]+','+DS.lat[i]+','+DS.lon[i]+','+d+(av?'':','+((NEAR&&NEAR[i]>=0&&refCount>1)?'"'+DS.name[NEAR[i]].replace(/"/g,'""')+'"':''))+(LV?','+csvQ(LV.names[i])+','+csvQ(LV.cname[DS.country[i]])+(av?'':','+((NEAR&&NEAR[i]>=0&&refCount>1)?csvQ(LV.names[NEAR[i]]):'')):''));
   }
   var b=new Blob(['\uFEFF'+out.join('\n')],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
   a.href=URL.createObjectURL(b); a.download='g25_geomap_distances.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
@@ -2568,7 +2611,7 @@ function applyFiles(fit){
   buildDataset(); LV=null; syncLV();
   EXP={}; EXPS={}; SEXP={}; SEXPS={}; lastSelKey=''; LABI=[]; LABG={}; refCount=0; highlight=-1; hoverList=[];
   $('refSearch').value=''; $('refList').style.display='none'; $('refList').innerHTML='';
-  if(!DS){ SEL=null; DIST=null; NEAR=null; refreshCounts(); renderTree(); updateSelUI(); updateNearList(); dirty=true; return; }
+  if(!DS){ SEL=null; DIST=null; NEAR=null; DAVG=false; refreshCounts(); renderTree(); updateSelUI(); updateNearList(); dirty=true; return; }
   newSelection(); SX=null; ensureArrays();
   sendInit(); computeDerived(); refreshCounts(); renderTree(); recomputeDistances();
   if(fit) fitAll(false);
@@ -3193,7 +3236,7 @@ renderTree(); updateSelUI();
 if(window.innerWidth<=760) $('side').classList.add('collapsed');
 resize(); initEngine(); renderPending(); fitAll(true); requestAnimationFrame(tick);
 if(SITE){ siteInit(); siteStart(); } else showUpload(true);
-window.__g25={get refView(){return refView;},get refDown(){return refDown;},get baseView(){return baseView;},get baseDown(){return baseDown;},effSize:effSize,ZG:ZG,S:S,get DS(){return DS;},get view(){return view;},addFiles:addFiles,applyFiles:applyFiles,draw:draw,setBase:setBase,applyTheme:applyTheme,recomputeDistances:recomputeDistances,get DIST(){return DIST;},get VIS(){return VIS;},get SX(){return SX;},get SY(){return SY;},get isRef(){return isRef;},get calcOK(){return calcOK;},get showOK(){return showOK;},get filtOK(){return filtOK;},get SEL(){return SEL;},getLabel:getLabel,labelHtml:labelHtml,rowTitle:rowTitle,get refCount(){return refCount;},fitAll:fitAll,zoomBy:zoomBy,renderPng:renderPng,lonLatAt:lonLatAt,ws:ws,get tilesOK(){return tilesOK;},get tilesErr(){return tilesErr;},renderSelTree:renderSelTree,applyLang:applyLang,get LANG(){return LANG;},get GE(){return GE;},get GT(){return GT;},get SEXP(){return SEXP;},get SEXPS(){return SEXPS;},t:_,tn:_n,get selVer(){return selVer;},get LV(){return LV;},fullName:fullName,dispFull:dispFull,ctryName:ctryName,shortLabel:shortLabel,foldTxt:foldTxt,nameHash:nameHash,syncLV:syncLV};
+window.__g25={get refView(){return refView;},get refDown(){return refDown;},get baseView(){return baseView;},get baseDown(){return baseDown;},effSize:effSize,ZG:ZG,S:S,get DS(){return DS;},get view(){return view;},addFiles:addFiles,applyFiles:applyFiles,draw:draw,setBase:setBase,applyTheme:applyTheme,recomputeDistances:recomputeDistances,get DIST(){return DIST;},get NEAR(){return NEAR;},get DAVG(){return DAVG;},setDistMode:setDistMode,selectionChanged:selectionChanged,get VIS(){return VIS;},get SX(){return SX;},get SY(){return SY;},get isRef(){return isRef;},get calcOK(){return calcOK;},get showOK(){return showOK;},get filtOK(){return filtOK;},get SEL(){return SEL;},getLabel:getLabel,labelHtml:labelHtml,rowTitle:rowTitle,get refCount(){return refCount;},fitAll:fitAll,zoomBy:zoomBy,renderPng:renderPng,lonLatAt:lonLatAt,ws:ws,get tilesOK(){return tilesOK;},get tilesErr(){return tilesErr;},renderSelTree:renderSelTree,applyLang:applyLang,get LANG(){return LANG;},get GE(){return GE;},get GT(){return GT;},get SEXP(){return SEXP;},get SEXPS(){return SEXPS;},t:_,tn:_n,get selVer(){return selVer;},get LV(){return LV;},fullName:fullName,dispFull:dispFull,ctryName:ctryName,shortLabel:shortLabel,foldTxt:foldTxt,nameHash:nameHash,syncLV:syncLV};
 })();
 </script>
 <noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#222;background:#fff">
