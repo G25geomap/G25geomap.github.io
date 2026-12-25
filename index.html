@@ -3,17 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>G25 GeoMap – Free G25 genetic distance map in your browser</title>
-<meta name="description" content="Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.">
+<title>G25 GeoMap – Free Global25 (G25) genetic distance heat map</title>
+<meta name="description" content="Genetic distance heat map: pick a country or sample and see how close 9,384 modern and ancient samples are on a world map, from G25 (Global 25) coordinates.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://g25geomap.github.io/">
+<link rel="alternate" hreflang="en" href="https://g25geomap.github.io/">
+<link rel="alternate" hreflang="fa" href="https://g25geomap.github.io/fa.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://g25geomap.github.io/zh-hans.html">
+<link rel="alternate" hreflang="es" href="https://g25geomap.github.io/es.html">
+<link rel="alternate" hreflang="fr" href="https://g25geomap.github.io/fr.html">
+<link rel="alternate" hreflang="de" href="https://g25geomap.github.io/de.html">
+<link rel="alternate" hreflang="pt-BR" href="https://g25geomap.github.io/pt.html">
+<link rel="alternate" hreflang="ru" href="https://g25geomap.github.io/ru.html">
+<link rel="alternate" hreflang="ar" href="https://g25geomap.github.io/ar.html">
+<link rel="alternate" hreflang="ja" href="https://g25geomap.github.io/ja.html">
+<link rel="alternate" hreflang="ko" href="https://g25geomap.github.io/ko.html">
+<link rel="alternate" hreflang="it" href="https://g25geomap.github.io/it.html">
+<link rel="alternate" hreflang="x-default" href="https://g25geomap.github.io/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <meta name="theme-color" content="#0b1020">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="G25 GeoMap">
-<meta property="og:title" content="G25 GeoMap – Free G25 genetic distance map in your browser">
-<meta property="og:description" content="Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.">
+<meta property="og:title" content="G25 GeoMap – Free Global25 (G25) genetic distance heat map">
+<meta property="og:description" content="Genetic distance heat map: pick a country or sample and see how close 9,384 modern and ancient samples are on a world map, from G25 (Global 25) coordinates.">
 <meta property="og:url" content="https://g25geomap.github.io/">
 <meta property="og:image" content="https://g25geomap.github.io/assets/og-image.png?v=c0c488dc4c">
 <meta property="og:image:width" content="1200">
@@ -31,10 +44,10 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="G25 GeoMap – Free G25 genetic distance map in your browser">
-<meta name="twitter:description" content="Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.">
+<meta name="twitter:title" content="G25 GeoMap – Free Global25 (G25) genetic distance heat map">
+<meta name="twitter:description" content="Genetic distance heat map: pick a country or sample and see how close 9,384 modern and ancient samples are on a world map, from G25 (Global 25) coordinates.">
 <meta name="twitter:image" content="https://g25geomap.github.io/assets/og-image.png?v=c0c488dc4c">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "G25 GeoMap", "url": "https://g25geomap.github.io/", "description": "Free online map that colors the world by Global25 (G25) genetic distance from the samples you pick. Thousands of samples built in, nothing to upload, all in your browser. Several languages.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "fa", "zh-Hans", "es", "fr", "de", "pt-BR", "ru", "ar", "ja", "ko", "it"], "isAccessibleForFree": true, "image": "https://g25geomap.github.io/assets/og-image.png?v=c0c488dc4c", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "G25 GeoMap", "url": "https://g25geomap.github.io/", "description": "Genetic distance heat map: pick a country or sample and see how close 9,384 modern and ancient samples are on a world map, from G25 (Global 25) coordinates.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "fa", "zh-Hans", "es", "fr", "de", "pt-BR", "ru", "ar", "ja", "ko", "it"], "isAccessibleForFree": true, "image": "https://g25geomap.github.io/assets/og-image.png?v=c0c488dc4c", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <style>
 :root{
   --font:Inter,"SF Pro Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -518,7 +531,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <details class="card" id="sampleCard" open>
       <summary><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span class="t" data-i18n="cardSample">Sample</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
-        <div class="help" id="sampleHelp" style="margin-top:0" data-i18n-html="sampleHelp"></div>
+        <div class="help" id="sampleHelp" style="margin-top:0" data-i18n-html="sampleHelp">Tick a whole country or single samples. Every other sample is colored by its distance to the <b>nearest ticked sample</b>. With nothing ticked the map is not colored.</div>
         <div class="row col dmrow"><span class="lab" data-i18n="distModeLab">Distance to the ticked samples</span>
           <select class="sel" id="distMode"><option value="near" data-i18n="dmNear">Nearest ticked sample</option><option value="avg" data-i18n="dmAvg">Average of all ticked samples</option></select></div>
         <div class="inpwrap"><svg class="i"><use href="#i-search"/></svg><input class="inp" type="text" id="refSearch" data-i18n-ph="searchPh" placeholder="Search a sample or a country, e.g. italian naples" autocomplete="off"></div>
@@ -527,7 +540,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
         <div class="tree scroll" id="selTree" style="display:none"></div>
         <div class="th2" id="allHd" style="margin-top:12px" data-i18n="allCountries">All countries</div>
         <div class="tree scroll" id="tree"></div>
-        <label class="sw"><span class="tx"><span data-i18n="clickSelLabel">Pick samples by clicking the map</span><span class="sub" data-i18n="clickSelSub"></span></span><input type="checkbox" id="clickSel" checked><span class="tk"></span></label>
+        <label class="sw"><span class="tx"><span data-i18n="clickSelLabel">Pick samples by clicking the map</span><span class="sub" data-i18n="clickSelSub">Click = only that sample · Ctrl / ⌘ / Shift + click = add or remove</span></span><input type="checkbox" id="clickSel" checked><span class="tk"></span></label>
       </div>
     </details>
 
@@ -539,7 +552,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
         <div class="sep"></div>
         <div class="th2" data-i18n="srcPrefix">Source prefix</div>
         <div id="srcTab"></div>
-        <div class="help" style="margin-top:10px" data-i18n-html="filterHelp"></div>
+        <div class="help" style="margin-top:10px" data-i18n-html="filterHelp">A group that is switched off is hidden and left out of the calculation — except the samples ticked in the <b>Sample</b> panel: they always stay shown and used, however they were ticked (one by one, or through a country or subset). Ticking a whole country or subset ticks <b>all</b> of its samples, whatever the filters say. Outliers and low-res samples (names with <b>_O</b>, <b>O1</b>… or <b>low_res</b>) appear only when you tick them.</div>
       </div>
     </details>
 
@@ -548,10 +561,10 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
       <div class="body">
         <label class="sw"><span class="tx" data-i18n="dynLabel">Adapt the scale to the samples on screen (re-colors while zooming)</span><input type="checkbox" id="dyn"><span class="tk"></span></label>
         <div class="row col"><span class="lab" data-i18n="scaleType">Scale type</span>
-          <select class="sel" id="scaleSel"><option value="linear" data-i18n="scaleLinear">Linear</option><option value="rank" data-i18n="scaleRank">Rank</option></select></div>
+          <select class="sel" id="scaleSel"><option value="linear" data-i18n="scaleLinear">Linear — nearest to farthest</option><option value="rank" data-i18n="scaleRank">Rank — evenly spread colors</option></select></div>
         <div class="row col"><span class="lab" data-i18n="distUnit">Distance unit</span>
-          <select class="sel" id="unitSel"><option value="1" data-i18n="unitRaw">Raw G25 distance</option><option value="100" data-i18n="unitVaha">x 100</option></select></div>
-        <div class="help" data-i18n="spectrumHelp"></div>
+          <select class="sel" id="unitSel"><option value="1" data-i18n="unitRaw">Raw G25 distance</option><option value="100" data-i18n="unitVaha">× 100 (Vahaduo style)</option></select></div>
+        <div class="help" data-i18n="spectrumHelp">Spectrum, nearest → farthest: green, yellow, orange, red, purple, indigo, blue.</div>
       </div>
     </details>
 
@@ -566,14 +579,14 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
         <div class="row col"><span class="lab" data-i18n="baseMap">Base map</span>
           <select class="sel" id="baseSel"></select></div>
         <label class="sw" id="swLab"><span class="tx" data-i18n="labelsOn">English place names (built in)</span><input type="checkbox" id="labelsOn" checked><span class="tk"></span></label>
-        <label class="sw" id="swRef"><span class="tx"><span data-i18n="refLabels">More detailed labels (Esri)</span><span class="sub" data-i18n="refLabelsSub"></span></span><input type="checkbox" id="refLabels"><span class="tk"></span></label>
+        <label class="sw" id="swRef"><span class="tx"><span data-i18n="refLabels">More detailed labels (Esri)</span><span class="sub" data-i18n="refLabelsSub">Light, Dark and Satellite maps · Esri's names are used instead of the built-in ones</span></span><input type="checkbox" id="refLabels"><span class="tk"></span></label>
       </div>
     </details>
 
     <details class="card" open id="nearCard">
       <summary><span class="ic"><svg class="i"><use href="#i-list"/></svg></span><span class="t" data-i18n="cardNear">Closest / farthest</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
-        <div class="nseg" role="group" data-i18n-aria="cardNear"><button type="button" class="on" id="nvS" aria-pressed="true" data-i18n="nearTabSamples">Samples</button><button type="button" id="nvC" aria-pressed="false" data-i18n="nearTabCountries">Countries</button></div>
+        <div class="nseg" role="group" data-i18n-aria="cardNear" aria-label="Closest / farthest"><button type="button" class="on" id="nvS" aria-pressed="true" data-i18n="nearTabSamples">Samples</button><button type="button" id="nvC" aria-pressed="false" data-i18n="nearTabCountries">Countries</button></div>
         <select class="sel" id="nearMode"><option value="near" data-i18n="nearFirst">Closest first</option><option value="far" data-i18n="farFirst">Farthest first</option></select>
         <div class="help" id="nearInfo" style="margin-top:10px"></div>
         <div class="list scroll" id="nearList"></div>
@@ -589,7 +602,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <div class="sitelinks siteonly"><a id="lnkAbout" href="about.html" data-i18n="lnkAbout">About &amp; how it works</a><span aria-hidden="true">&middot;</span><a id="lnkPrivacy" href="about.html#privacy" data-i18n="lnkPrivacy">Privacy</a><span aria-hidden="true">&middot;</span><a id="lnkFeedback" href="feedback.html" target="_blank" rel="noopener" data-i18n="lnkFeedback">Feedback &amp; suggestions</a></div>
   </div>
 </aside>
-<div id="splitter" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-aria="splitAria" aria-label="Resize the side panel" data-i18n-title="splitTip" title="Drag to resize the side panel"></div>
+<div id="splitter" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-aria="splitAria" aria-label="Resize the side panel" data-i18n-title="splitTip" title="Drag to resize the side panel · double-click to reset"></div>
 <section id="stage">
   <canvas id="cv"></canvas>
   <div id="tip"></div>
@@ -613,17 +626,17 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <button type="button" class="dnst" id="dnStickerBtn" data-i18n-aria="btnDonateTip" aria-label="Support this free site"><picture><source srcset="assets/chibi-sm.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="assets/chibi-sm-still.webp" width="195" height="176" alt="" loading="lazy" decoding="async"></picture></button>
     <button type="button" class="dnx2" id="dnStickerX" data-i18n-aria="stickerHide" aria-label="Hide the mascot"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
-  <div id="legend" class="glass"><div class="h"><b data-i18n="legTitle">Genetic distance</b><span id="legT"></span></div><div class="rf" id="legRef"></div><div class="bar" id="legBar"></div><div class="ends"><span id="legMin"></span><i data-i18n="legDir">nearest &rarr; farthest</i><span id="legMax"></span></div></div>
+  <div id="legend" class="glass"><div class="h"><b data-i18n="legTitle">Genetic distance</b><span id="legT"></span></div><div class="rf" id="legRef"></div><div class="bar" id="legBar"></div><div class="ends"><span id="legMin"></span><i data-i18n="legDir">nearest → farthest</i><span id="legMax"></span></div></div>
   <div id="scale" class="glass"><div class="bar" id="scaleBar"></div><span id="scaleTxt"></span></div>
   <div id="coord" class="glass">&mdash;</div>
   <div id="attr"></div>
-  <div id="busy" class="glass" data-i18n="busy">Computing distances&hellip;</div>
+  <div id="busy" class="glass" data-i18n="busy">Computing distances…</div>
 
   <div id="upload">
     <div class="upcard">
-      <div class="uphead"><h2 data-i18n="upTitle">Load your samples</h2><p data-i18n-html="upIntro"></p></div>
+      <div class="uphead"><h2 data-i18n="upTitle">Load your samples</h2><p data-i18n-html="upIntro">Drop one or more G25 text files. Every line needs the sample name ending in <b>latitude_longitude</b>, followed by the 25 coordinates. Files are processed in your browser and never uploaded anywhere.</p></div>
       <div class="upbody">
-        <div id="drop"><svg class="i" style="stroke-width:1.5"><use href="#i-cloud"/></svg><b data-i18n="dropTitle">Drop files here, or click to browse</b><span><bdi dir="ltr">.txt / .csv</bdi> &middot; <span data-i18n="dropSub"></span></span></div>
+        <div id="drop"><svg class="i" style="stroke-width:1.5"><use href="#i-cloud"/></svg><b data-i18n="dropTitle">Drop files here, or click to browse</b><span><bdi dir="ltr">.txt / .csv</bdi> &middot; <span data-i18n="dropSub">several files at once</span></span></div>
         <code class="fmt" dir="ltr">moriopoulos_ancient_Hungary_Early_Medieval_Avar_(n=2)_47.1_19.5, 0.12, 0.08, &hellip; (25 values)</code>
         <input type="file" id="fileinp" multiple accept=".txt,.csv,.tsv,text/plain" style="display:none">
         <div class="files" id="flist"></div>
@@ -640,7 +653,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
   <div class="dncard">
     <button class="ibtn dnx" id="dnClose" data-i18n-aria="btnClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="dnhead">
-      <div class="tx"><h2 id="dnTitle" data-i18n="dnTitle">Support G25 GeoMap</h2><p data-i18n-html="dnIntro"></p></div>
+      <div class="tx"><h2 id="dnTitle" data-i18n="dnTitle">Support G25 GeoMap</h2><p data-i18n-html="dnIntro">This site is <b>free</b> and has <b>no ads</b>. If it is useful to you, a small crypto donation is a welcome way to say thanks — entirely optional. Any amount is appreciated!</p></div>
       <div class="dnimg"><picture><source srcset="assets/chibi.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="assets/chibi-still.webp" width="367" height="332" alt="" loading="lazy" decoding="async"></picture></div>
     </div>
     <div class="dnbody">
@@ -666,7 +679,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
         </div>
       </div>
       <details class="dnall" id="dnAllBox"><summary data-i18n="dnAll">All addresses</summary><div id="dnList"></div></details>
-      <div class="help dnnote" data-i18n="dnNote"></div>
+      <div class="help dnnote" data-i18n="dnNote">Donations are voluntary and non-refundable, and the site stays free either way. Crypto transfers cannot be undone — please double-check the network before you send.</div>
     </div>
   </div>
 </div>
@@ -974,7 +987,7 @@ var LANGS={
    "btnFeedbackTip": "Send feedback, criticism or a suggestion",
    "lnkFeedback": "Feedback & suggestions",
    "stickerHide": "Hide the mascot",
-   "pageTitle": "G25 GeoMap – Free G25 genetic distance map in your browser",
+   "pageTitle": "G25 GeoMap – Free Global25 (G25) genetic distance heat map",
    "langLoadFail": "Could not load the language “{name}”. Check your connection and try again."
   }
  },
@@ -1212,7 +1225,7 @@ var LANGS={
    "btnFeedbackTip": "ارسال نظر، انتقاد یا پیشنهاد",
    "lnkFeedback": "انتقادات و پیشنهادات",
    "stickerHide": "پنهان کردن شخصیت",
-   "pageTitle": "G25 GeoMap – نقشه‌ی رایگان فاصله‌ی ژنتیکی G25 در مرورگر شما",
+   "pageTitle": "G25 GeoMap – نقشه‌ی حرارتی رایگان فاصله‌ی ژنتیکی G25",
    "langLoadFail": "زبان «{name}» بارگذاری نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید."
   }
  }
@@ -1220,7 +1233,10 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"045af6b444"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"1b79ab7c2a"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"09e925b5a5"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"deb37e9c5e"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"be3cedf1f2"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"34ff486fd5"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"9582568eb4"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"28fdef3000"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"6a245353c1"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"6afbf44bef"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"b0510ce3ac"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"58b59bb8dd"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ee885ed0cf"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"9f0d440fd0"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"9fc69a9c3c"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"ff0fb7c4f8"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"72ccf8f462"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"d8e1bb6f75"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"2816b980e5"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"05ec7abb61"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var PAGE_LANG=/*__PAGE_LANG__*/'';     // website build: the language of this page (fa.html, de.html, ...); '' on the front page
+var PAGE_PACK=/*__PAGE_PACK__*/null;   // website build: that language's texts, carried inside its own page (no extra download)
+var URL_PINNED=false;                  // the address names a language (xx.html or ?lang=xx): it follows the visitor's choice
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
 function hasAny(k){ return hasL(k)||hasX(k); }
@@ -1238,11 +1254,13 @@ function pickLang(tag){                // a language tag as browsers write it ('
 var skipTiles=false;                   // set while a PNG is drawn again without tiles
 if(SITE) document.documentElement.classList.add('site');
 var LANG='en', LANG_WANT='';           // LANG_WANT: a language of LANGS_X chosen at start-up; its texts are fetched right after the first paint (English meanwhile)
-if(SITE){   // the website: ?lang=xx, else the language the visitor picked earlier, else the browser's languages in their order of preference
+if(SITE){   // the website: ?lang=xx, else the page's own language, else the language the visitor picked earlier, else the browser's languages
   try{
     var st1=null, want=''; try{ st1=localStorage.getItem('g25geo-lang'); }catch(e2){}
     var stOk=!!(st1&&hasAny(st1)), ql=(location.search.match(/[?&]lang=([A-Za-z0-9_-]{2,15})/)||[])[1];
     if(ql) want=pickLang(ql);
+    if(!want&&PAGE_LANG) want=pickLang(PAGE_LANG);
+    URL_PINNED=!!(PAGE_LANG||ql);
     if(!want&&stOk) want=st1;
     if(!want&&!stOk){ var bls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language]; for(var bi=0;bi<bls.length&&!want;bi++) want=pickLang(bls[bi]); }
     if(want){ if(hasL(want)) LANG=want; else LANG_WANT=want; }
@@ -1303,7 +1321,7 @@ function applyLang(code,fromUser){
 (function(){ var sel=$('langSel');
   Object.keys(LANGS).concat(Object.keys(LANGS_X)).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=(hasL(k)?LANGS[k]:LANGS_X[k]).name; sel.appendChild(o); });
   sel.value=LANG; })();
-$('langSel').addEventListener('change',function(){ var c=$('langSel').value; if(SITE) siteSetLang(c,true); else applyLang(c,true); });   // website: a language whose file is not loaded yet is fetched first
+$('langSel').addEventListener('change',function(){ var c=$('langSel').value; if(SITE) siteSetLang(c,true).then(function(ok){ if(ok) siteUrl(c); }); else applyLang(c,true); });   // website: a language whose file is not loaded yet is fetched first
 
 // =============== theme
 var theme='dark';   // dark is the default; a choice is remembered only after the user switches the theme (key g25geo-theme2)
@@ -3129,12 +3147,14 @@ var langSeq=0;
 function siteLoadLang(code){          // -> Promise: resolves once LANGS[code] exists, rejects when the file cannot be loaded
   if(hasL(code)) return Promise.resolve();
   var X=hasX(code)?LANGS_X[code]:null; if(!X) return Promise.reject(new Error('unknown language'));
+  var add=function(t){ LANGS[code]={name:X.name,dir:X.dir,tag:X.tag,nl:X.nl,pl:X.pl,s:t}; };
+  if(code===PAGE_LANG&&PAGE_PACK){ add(PAGE_PACK); return Promise.resolve(); }   // the texts are in this page already
   if(X.p) return X.p;                 // the same file is never requested twice at once
   X.p=fetch('lang/'+code+'.json'+(X.v?'?v='+encodeURIComponent(X.v):''),{credentials:'omit'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(j){
       if(!j||!j.s||typeof j.s!=='object') throw new Error('bad language file');
-      LANGS[code]={name:X.name,dir:X.dir,tag:X.tag,nl:X.nl,pl:X.pl,s:j.s};
+      add(j.s);
     })
     .catch(function(err){ X.p=null; throw err; });   // a failed load can be tried again
   return X.p;
@@ -3154,6 +3174,12 @@ function siteSetLang(code,fromUser){  // the visitor's choice (or the start-up c
     if(fromUser) toast(_('langLoadFail',{name:LANGS_X[code].name}),true);
     return false;
   });
+}
+
+// a page address that names a language (de.html, ?lang=de) follows the visitor's choice, so that a reload keeps it
+function siteUrl(code){
+  if(!URL_PINNED) return;
+  try{ history.replaceState(null,'',(code==='en'?'./':code+'.html')+location.hash); }catch(e){}
 }
 
 // ---- wiring
@@ -3239,9 +3265,11 @@ if(SITE){ siteInit(); siteStart(); } else showUpload(true);
 window.__g25={get refView(){return refView;},get refDown(){return refDown;},get baseView(){return baseView;},get baseDown(){return baseDown;},effSize:effSize,ZG:ZG,S:S,get DS(){return DS;},get view(){return view;},addFiles:addFiles,applyFiles:applyFiles,draw:draw,setBase:setBase,applyTheme:applyTheme,recomputeDistances:recomputeDistances,get DIST(){return DIST;},get NEAR(){return NEAR;},get DAVG(){return DAVG;},setDistMode:setDistMode,selectionChanged:selectionChanged,get VIS(){return VIS;},get SX(){return SX;},get SY(){return SY;},get isRef(){return isRef;},get calcOK(){return calcOK;},get showOK(){return showOK;},get filtOK(){return filtOK;},get SEL(){return SEL;},getLabel:getLabel,labelHtml:labelHtml,rowTitle:rowTitle,get refCount(){return refCount;},fitAll:fitAll,zoomBy:zoomBy,renderPng:renderPng,lonLatAt:lonLatAt,ws:ws,get tilesOK(){return tilesOK;},get tilesErr(){return tilesErr;},renderSelTree:renderSelTree,applyLang:applyLang,get LANG(){return LANG;},get GE(){return GE;},get GT(){return GT;},get SEXP(){return SEXP;},get SEXPS(){return SEXPS;},t:_,tn:_n,get selVer(){return selVer;},get LV(){return LV;},fullName:fullName,dispFull:dispFull,ctryName:ctryName,shortLabel:shortLabel,foldTxt:foldTxt,nameHash:nameHash,syncLV:syncLV};
 })();
 </script>
-<noscript><div style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#222;background:#fff">
-<h1>G25 GeoMap</h1>
-<p>G25 GeoMap is a free tool that colors a world map by Global25 (G25) genetic distance from the samples you choose. It needs JavaScript; everything runs in your browser.</p>
+<noscript><div dir="ltr" style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#222;background:#fff">
+<h1>G25 GeoMap – a free G25 genetic distance heat map</h1>
+<p>G25 GeoMap is a free, ad-free web tool that draws a heat map of <b>genetic distance</b> on a world map. Tick a country or single samples, and every other sample in the built-in dataset is colored by its Euclidean distance over the 25 Global25 (G25) coordinates: to the <b>nearest ticked sample</b> by default, or as the average distance to all ticked samples.</p>
+<p>It needs JavaScript; everything runs in your browser.</p>
+<p><a href="./" lang="en" hreflang="en">English</a> &middot; <a href="fa.html" lang="fa" hreflang="fa">فارسی</a> &middot; <a href="zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> &middot; <a href="es.html" lang="es" hreflang="es">Español</a> &middot; <a href="fr.html" lang="fr" hreflang="fr">Français</a> &middot; <a href="de.html" lang="de" hreflang="de">Deutsch</a> &middot; <a href="pt.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> &middot; <a href="ru.html" lang="ru" hreflang="ru">Русский</a> &middot; <a href="ar.html" lang="ar" hreflang="ar">العربية</a> &middot; <a href="ja.html" lang="ja" hreflang="ja">日本語</a> &middot; <a href="ko.html" lang="ko" hreflang="ko">한국어</a> &middot; <a href="it.html" lang="it" hreflang="it">Italiano</a></p>
 <p><a href="about.html" lang="en" hreflang="en">About &amp; how it works</a> &middot; <a href="about-fa.html" lang="fa" hreflang="fa">فارسی</a> &middot; <a href="about-zh-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> &middot; <a href="about-es.html" lang="es" hreflang="es">Español</a> &middot; <a href="about-fr.html" lang="fr" hreflang="fr">Français</a> &middot; <a href="about-de.html" lang="de" hreflang="de">Deutsch</a> &middot; <a href="about-pt.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> &middot; <a href="about-ru.html" lang="ru" hreflang="ru">Русский</a> &middot; <a href="about-ar.html" lang="ar" hreflang="ar">العربية</a> &middot; <a href="about-ja.html" lang="ja" hreflang="ja">日本語</a> &middot; <a href="about-ko.html" lang="ko" hreflang="ko">한국어</a> &middot; <a href="about-it.html" lang="it" hreflang="it">Italiano</a></p>
 </div></noscript>
 </body>

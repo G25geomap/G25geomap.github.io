@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://g25geomap.github.io/</loc></url>
+  <url><loc>https://g25geomap.github.io/fa.html</loc></url>
+  <url><loc>https://g25geomap.github.io/zh-hans.html</loc></url>
+  <url><loc>https://g25geomap.github.io/es.html</loc></url>
+  <url><loc>https://g25geomap.github.io/fr.html</loc></url>
+  <url><loc>https://g25geomap.github.io/de.html</loc></url>
+  <url><loc>https://g25geomap.github.io/pt.html</loc></url>
+  <url><loc>https://g25geomap.github.io/ru.html</loc></url>
+  <url><loc>https://g25geomap.github.io/ar.html</loc></url>
+  <url><loc>https://g25geomap.github.io/ja.html</loc></url>
+  <url><loc>https://g25geomap.github.io/ko.html</loc></url>
+  <url><loc>https://g25geomap.github.io/it.html</loc></url>
   <url><loc>https://g25geomap.github.io/about.html</loc></url>
   <url><loc>https://g25geomap.github.io/about-fa.html</loc></url>
   <url><loc>https://g25geomap.github.io/about-zh-hans.html</loc></url>
