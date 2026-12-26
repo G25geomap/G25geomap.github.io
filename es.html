@@ -397,6 +397,10 @@ html[dir=rtl] .dnunit{inset-inline-end:auto;inset-inline-start:12px}
 #dnSticker .dnx2 svg{width:11px;height:11px}
 @media (hover:none){#dnSticker .dnx2{opacity:.8}}
 @media (max-width:760px){#dnSticker{width:72px;top:54px;right:8px}}
+.grip,#btnSide .ic-sheet{display:none}
+.grip{flex:none;height:24px;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize;outline:none}
+.grip i{width:40px;height:5px;border-radius:3px;background:var(--line-2)}
+.grip:focus-visible i{background:var(--accent)}
 @media (max-width:760px){
   #side{position:absolute;inset-block:0;inset-inline-start:0;z-index:12;width:min(88vw,380px);box-shadow:0 0 40px rgba(0,0,0,.4)}
   #side.collapsed{margin-inline-start:calc(-1*min(88vw,380px) - 14px);box-shadow:none}
@@ -417,6 +421,36 @@ html[dir=rtl] .dnunit{inset-inline-end:auto;inset-inline-start:12px}
   .dngrid{grid-template-columns:1fr}
   .dnrow{flex-wrap:wrap}
   .dnrow .n{width:100%}
+}
+/* a phone held upright: the panel is a sheet that comes up from the bottom, so the map stays visible above it.
+   --sheet-half is its normal height; "full" (handle, search box) reaches up to the toolbar. The same query is in SHEET_MQ. */
+@media (max-width:760px) and (orientation:portrait),(max-width:480px){
+  #app{--sheet-half:52%;--sheet-h:var(--sheet-half)}
+  #app.sheet-full{--sheet-h:calc(100% - 60px)}
+  #side{position:absolute;top:auto;left:0;right:0;bottom:0;width:auto;height:var(--sheet-h);z-index:26;border-inline-end:0;border-top:1px solid var(--line-2);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(8,14,40,.24);transition:transform .28s ease,height .28s ease}
+  #side.collapsed{margin:0;transform:translateY(105%);box-shadow:none}
+  #side.dragging{transition:none}
+  html.site #side{padding-top:0}
+  .grip{display:flex}
+  .brand{padding:0 14px 8px;gap:10px;touch-action:none}
+  .logo{width:34px;height:34px;border-radius:11px}
+  .logo svg{width:20px;height:20px}
+  .brand h1{font-size:15.5px}
+  .brand p{font-size:11.5px}
+  .side-scroll{overscroll-behavior:contain}
+  #btnSide .ic-side{display:none}
+  #btnSide .ic-sheet{display:block}
+  /* the legend and the map credit move up, above the sheet */
+  #legend,#attr{transition:bottom .28s ease}
+  #side.dragging ~ #stage #legend,#side.dragging ~ #stage #attr{transition:none}
+  #side:not(.collapsed) ~ #stage #legend{inset-inline:8px;width:auto;bottom:calc(var(--sheet-h) + 7px + var(--attr-h,0px));padding:7px 12px 8px}
+  #side:not(.collapsed) ~ #stage #legend .h{display:none}
+  #side:not(.collapsed) ~ #stage #legend .rf{margin:0 0 5px}
+  #side:not(.collapsed) ~ #stage #attr{bottom:calc(var(--sheet-h) + 5px)}
+  #side:not(.collapsed) ~ #stage #scale,#side:not(.collapsed) ~ #stage #coord{display:none}
+  #app.sheet-full #legend,#app.sheet-full #attr,#app.sheet-full #zoom,#app.sheet-full #dnSticker{visibility:hidden}   /* only a strip of map is left: keep it clean */
+  #upload{z-index:27}
+  html.sheet-open #dataLoad{align-items:flex-start;padding-top:90px}
 }
 /* the toolbar has seven buttons: when the map area is too narrow for it and the zoom buttons (a phone, a small window, a wide side panel) it shows icons only (class set by toolbarPlace in site.js) */
 html.tbm #toolbar,html.tbm #toolbar .tb,html.tbm #zoom{transition:none!important}
@@ -492,6 +526,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.8 0-1-.8-1.4-.8-2.4 0-1 .8-1.8 1.9-1.8H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+<symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 13h18M10 16.5h4"/></symbol>
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></symbol>
 <symbol id="i-lang" viewBox="0 0 24 24"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></symbol>
@@ -504,6 +539,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
 
 <div id="app">
 <aside id="side">
+  <div class="grip" id="sheetGrip" role="button" tabindex="0" data-i18n-aria="sheetGrip" aria-label="Altura del panel: toca para ampliar o reducir, arrastra hacia abajo para cerrar"><i></i></div>
   <div class="brand">
     <div class="logo"><svg class="i" style="stroke-width:1.7"><use href="#i-globe"/></svg></div>
     <div class="grow"><h1>G25 GeoMap</h1><p id="sub" data-i18n="subtitle">Distancia genética en un mapa del mundo</p></div>
@@ -559,7 +595,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <details class="card" id="scaleCard" open>
       <summary><span class="ic"><svg class="i"><use href="#i-palette"/></svg></span><span class="t" data-i18n="cardScale">Escala de color</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
       <div class="body">
-        <label class="sw"><span class="tx" data-i18n="dynLabel">Adaptar la escala a las muestras visibles (recolorea al hacer zoom)</span><input type="checkbox" id="dyn"><span class="tk"></span></label>
+        <label class="sw"><span class="tx"><span data-i18n="dynLabel">Ajustar los colores a las muestras en pantalla</span><span class="sub" data-i18n="dynHelp">Activado: los colores se reparten solo entre las muestras que ves, así se notan las pequeñas diferencias, y cambian al hacer zoom o mover el mapa. Desactivado: se basan en todas las muestras y no cambian al hacer zoom.</span></span><input type="checkbox" id="dyn" autocomplete="off" checked><span class="tk"></span></label>
         <div class="row col"><span class="lab" data-i18n="scaleType">Tipo de escala</span>
           <select class="sel" id="scaleSel"><option value="linear" data-i18n="scaleLinear">Lineal — de la más cercana a la más lejana</option><option value="rank" data-i18n="scaleRank">Por rango — colores repartidos por igual</option></select></div>
         <div class="row col"><span class="lab" data-i18n="distUnit">Unidad de distancia</span>
@@ -610,7 +646,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
   <div id="zoom" class="glass"><button id="zIn" data-i18n-title="zoomIn" title="Acercar"><svg class="i"><use href="#i-plus"/></svg></button><div class="hr"></div><button id="zOut" data-i18n-title="zoomOut" title="Alejar"><svg class="i"><use href="#i-minus"/></svg></button></div>
 
   <div id="toolbar" class="glass">
-    <button class="tb" id="btnSide" data-i18n-title="btnSideTip" title="Mostrar u ocultar el panel lateral"><svg class="i"><use href="#i-sidebar"/></svg></button>
+    <button class="tb" id="btnSide" data-i18n-title="btnSideTip" title="Mostrar u ocultar el panel lateral"><svg class="i ic-side"><use href="#i-sidebar"/></svg><svg class="i ic-sheet"><use href="#i-sheet"/></svg></button>
     <div class="vsep"></div>
     <button class="tb primary" id="btnUpload" data-i18n-title="btnUploadTip" title="Subir archivos de datos"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="btnUpload">Subir</span></button>
     <button class="tb" id="btnFit" data-i18n-title="btnFitTip" title="Ajustar la vista a las muestras"><svg class="i"><use href="#i-fit"/></svg><span data-i18n="btnFit">Ajustar</span></button>
@@ -728,10 +764,11 @@ var BASEMAPS={
 };
 
 // =============== state
-var S={showModern:true,showHist:true,src:{},dyn:false,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near',nearView:'samples',distMode:'near'};
+var S={showModern:true,showHist:true,src:{},dyn:true,scale:'linear',unit:1,size:3,soft:1,alpha:1,spread:true,base:'none',labels:true,refLabels:false,clickSel:true,nearMode:'near',nearView:'samples',distMode:'near'};
 var DS=null, FILES=[];
 var W=0,H=0,dpr=1,dirty=true;
 var view={z:2,cx:0.5,cy:0.5};
+var PAD=0;                     // px at the bottom of the map that the phone's sheet covers
 var zoomAnim=null, fly=null, lastT=0;
 var showOK=null, calcOK=null, filtOK=null, isRef=null, DIST=null, NEAR=null, ORDER=null;
 var DAVG=false;      // true when DIST holds the AVERAGE distance to the ticked samples (2 or more); false = distance to the nearest one (or to the only one)
@@ -786,7 +823,8 @@ var LANGS={
    "srcPrefix": "Source prefix",
    "filterHelp": "A group that is switched off is hidden and left out of the calculation — except the samples ticked in the <b>Sample</b> panel: they always stay shown and used, however they were ticked (one by one, or through a country or subset). Ticking a whole country or subset ticks <b>all</b> of its samples, whatever the filters say. Outliers and low-res samples (names with <b>_O</b>, <b>O1</b>… or <b>low_res</b>) appear only when you tick them.",
    "cardScale": "Color scale",
-   "dynLabel": "Adapt the scale to the samples on screen (re-colors while zooming)",
+   "dynLabel": "Adjust colors to the samples on screen",
+   "dynHelp": "On: colors are spread over just the samples you see, so small differences show up, and they change as you zoom or move the map. Off: colors are based on all samples and stay the same while you zoom.",
    "scaleType": "Scale type",
    "scaleLinear": "Linear — nearest to farthest",
    "scaleRank": "Rank — evenly spread colors",
@@ -823,6 +861,7 @@ var LANGS={
    "zoomIn": "Zoom in",
    "zoomOut": "Zoom out",
    "btnSideTip": "Show / hide the side panel",
+   "sheetGrip": "Panel height: tap to enlarge or shrink, drag down to close",
    "btnUpload": "Upload",
    "btnUploadTip": "Upload data files",
    "btnFit": "Fit",
@@ -970,7 +1009,7 @@ var LANGS={
    "tour4t": "4 · Filter what is shown",
    "tour4b": "Show or hide modern and ancient samples, and filter by source prefix. Samples you ticked always stay visible and keep counting, whatever the filters say.",
    "tour5t": "5 · Color scale and look",
-   "tour5b": "Choose a linear or rank scale and raw or ×100 distances, and let the scale adapt to what is on screen while you zoom. Under <b>Appearance</b> you can change the marker size, opacity and the base map.",
+   "tour5b": "Choose a linear or rank scale and raw or ×100 distances. Colors adjust to the samples on screen as you zoom (you can switch this off). Under <b>Appearance</b> you can change the marker size, opacity and the base map.",
    "tour6t": "6 · Closest and farthest",
    "tour6b": "A ranked list of the samples closest to — or farthest from — your selection. The Countries tab ranks whole countries by the average of their samples. Click a name to fly to it on the map.",
    "tour7t": "7 · Save your results",
@@ -1024,7 +1063,8 @@ var LANGS={
    "srcPrefix": "پیشوند منبع",
    "filterHelp": "گروهی که خاموش است روی نقشه پنهان می‌شود و در محاسبه نمی‌آید — به‌جز نمونه‌هایی که در بخش <b>نمونه</b> تیک خورده‌اند: آن‌ها همیشه نمایش داده می‌شوند و در محاسبه می‌مانند، فرقی نمی‌کند چطور تیک خورده باشند (تکی، یا از راه کشور و زیرمجموعه). تیک‌زدن یک کشور یا زیرمجموعه، <b>همه‌ی</b> نمونه‌هایش را تیک می‌زند، فارغ از فیلترها. نمونه‌های Outlier و low-res (نام‌هایی با <bdi><b>_O</b></bdi>، <bdi><b>O1</b></bdi> و … یا <bdi><b>low_res</b></bdi>) فقط وقتی دیده می‌شوند که خودتان تیکشان بزنید.",
    "cardScale": "مقیاس رنگ",
-   "dynLabel": "تطبیق مقیاس با نمونه‌های روی صفحه (هنگام زوم دوباره رنگ می‌شود)",
+   "dynLabel": "تنظیم رنگ‌ها با نمونه‌های روی صفحه",
+   "dynHelp": "روشن: رنگ‌ها فقط بین نمونه‌هایی که می‌بینید پخش می‌شوند؛ تفاوت‌های کوچک دیده می‌شود و با زوم یا جابه‌جا کردن نقشه رنگ‌ها عوض می‌شوند. خاموش: رنگ‌ها بر اساس همه‌ی نمونه‌هاست و با زوم تغییر نمی‌کند.",
    "scaleType": "نوع مقیاس",
    "scaleLinear": "خطی — از نزدیک‌ترین تا دورترین",
    "scaleRank": "رتبه‌ای — رنگ‌ها یکنواخت پخش می‌شوند",
@@ -1061,6 +1101,7 @@ var LANGS={
    "zoomIn": "بزرگ‌نمایی",
    "zoomOut": "کوچک‌نمایی",
    "btnSideTip": "نمایش / پنهان‌کردن پنل کناری",
+   "sheetGrip": "ارتفاع پنل: برای بزرگ‌تر یا کوچک‌تر شدن بزنید؛ برای بستن پایین بکشید",
    "btnUpload": "بارگذاری",
    "btnUploadTip": "بارگذاری فایل‌های داده",
    "btnFit": "نمای کلی",
@@ -1208,7 +1249,7 @@ var LANGS={
    "tour4t": "4 · فیلتر نمایش",
    "tour4b": "نمونه‌های مدرن و باستانی را نشان یا پنهان کنید و بر اساس پیشوند منبع فیلتر کنید. نمونه‌های تیک‌خورده، هر فیلتری که باشد، نمایش داده می‌شوند و در محاسبه می‌مانند.",
    "tour5t": "5 · مقیاس رنگ و ظاهر",
-   "tour5b": "مقیاس خطی یا رتبه‌ای و فاصله‌ی خام یا ×100 را انتخاب کنید و بگذارید مقیاس هنگام بزرگ‌نمایی با نقطه‌های روی صفحه تطبیق پیدا کند. در بخش <b>ظاهر</b> اندازه‌ی نقطه، شفافیت و نقشه‌ی پایه را عوض کنید.",
+   "tour5b": "مقیاس خطی یا رتبه‌ای و فاصله‌ی خام یا ×100 را انتخاب کنید. رنگ‌ها هنگام زوم با نمونه‌های روی صفحه تنظیم می‌شوند (می‌توانید خاموشش کنید). در بخش <b>ظاهر</b> اندازه‌ی نقطه، شفافیت و نقشه‌ی پایه را عوض کنید.",
    "tour6t": "6 · نزدیک‌ترین و دورترین",
    "tour6b": "فهرستی رتبه‌بندی‌شده از نمونه‌هایی که به انتخاب شما نزدیک‌ترین یا از آن دورترین‌اند. زبانه‌ی «کشورها» خودِ کشورها را بر پایه‌ی میانگینِ نمونه‌هایشان رتبه‌بندی می‌کند. روی یک نام کلیک کنید تا نقشه به آن برود.",
    "tour7t": "7 · ذخیره‌ی نتیجه",
@@ -1233,9 +1274,9 @@ var LANGS={
 /*LANGS-END*/
 var SITE=true;            // true in the public website build: donate window, guided tour, demo data, direct tile servers
 var TILEURL={"esri_light": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_light_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_dark": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", "esri_dark_ref": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", "esri_imagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "esri_places": "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", "esri_streets": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", "esri_topo": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", "osm": "https://tile.openstreetmap.org/{z}/{x}/{y}.png"};       // website build: provider id -> tile URL template (the local app uses its own /tiles/ proxy)
-var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"b0510ce3ac"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"58b59bb8dd"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"ee885ed0cf"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"9f0d440fd0"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"9fc69a9c3c"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"ff0fb7c4f8"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"72ccf8f462"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"d8e1bb6f75"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"2816b980e5"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"05ec7abb61"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
+var LANGS_X={"zh-hans":{"name":"简体中文","dir":"ltr","tag":"zh-Hans","nl":"zh-Hans-u-nu-latn","pl":["other"],"v":"54075c37f1"},"es":{"name":"Español","dir":"ltr","tag":"es","nl":"es-u-nu-latn","pl":["one","other"],"v":"e28c9713f8"},"fr":{"name":"Français","dir":"ltr","tag":"fr","nl":"fr-u-nu-latn","pl":["one","other"],"v":"29aeb6a582"},"de":{"name":"Deutsch","dir":"ltr","tag":"de","nl":"de-u-nu-latn","pl":["one","other"],"v":"e43b3163ef"},"pt":{"name":"Português (Brasil)","dir":"ltr","tag":"pt-BR","nl":"pt-BR-u-nu-latn","pl":["one","other"],"v":"1921c7589c"},"ru":{"name":"Русский","dir":"ltr","tag":"ru","nl":"ru-u-nu-latn","pl":["one","few","many","other"],"v":"48a6d13dc0"},"ar":{"name":"العربية","dir":"rtl","tag":"ar","nl":"ar-u-nu-latn","pl":["zero","one","two","few","many","other"],"v":"8573e571cf"},"ja":{"name":"日本語","dir":"ltr","tag":"ja","nl":"ja-u-nu-latn","pl":["other"],"v":"f16d5d05e0"},"ko":{"name":"한국어","dir":"ltr","tag":"ko","nl":"ko-u-nu-latn","pl":["other"],"v":"b2afd638d8"},"it":{"name":"Italiano","dir":"ltr","tag":"it","nl":"it-u-nu-latn","pl":["one","other"],"v":"085eaa0e33"}};         // website build: the languages beyond the built-in ones, code -> {name,dir,tag,nl,pl,v}; their texts are fetched from lang/<code>.json when a visitor needs them
 var PAGE_LANG='es';     // website build: the language of this page (fa.html, de.html, ...); '' on the front page
-var PAGE_PACK={"subtitle":"Distancia genética en un mapa del mundo","themeTip":"Cambiar entre tema claro y oscuro","langLabel":"Idioma de la interfaz","cardLang":"Idioma","cardData":"Datos","stSamples":"muestras","stCountries":"países","stFile_one":"archivo","stFile_other":"archivos","btnAddFiles":"Subir o añadir archivos","cardSample":"Muestras","sampleHelp":"Marca un país entero o muestras sueltas. Cada una de las demás muestras se colorea según su distancia a la <b>muestra marcada más cercana<\/b>. Si no hay nada marcado, el mapa no se colorea.","distModeLab":"Distancia a las muestras marcadas","dmNear":"Muestra marcada más cercana","dmAvg":"Media de todas las marcadas","sampleHelpAvg":"Marca un país entero o muestras sueltas. Cada una de las demás muestras se colorea según su <b>distancia media a todas las muestras marcadas<\/b>: distancias de 0.1, 0.2 y 0.3, por ejemplo, dan 0.2. Si no hay nada marcado, el mapa no se colorea.","searchPh":"Muestra o país, p. ej. italian naples","btnClear":"Limpiar","selToggleTip":"Mostrar u ocultar la lista de muestras seleccionadas","allCountries":"Todos los países","treeEmpty":"Carga los datos para ver los países","clickSelLabel":"Elige muestras haciendo clic en el mapa","clickSelSub":"Clic = solo esa muestra · Ctrl / ⌘ / Shift + clic = añadir o quitar","cardFilters":"Filtros de muestras","fModern":"Muestras modernas","fHist":"Muestras antiguas","srcPrefix":"Prefijo de la fuente","filterHelp":"Un grupo desactivado se oculta y se excluye del cálculo, salvo las muestras marcadas en el panel <b>Muestras<\/b>: esas siempre se muestran y se usan, sin importar cómo se hayan marcado (una a una, o mediante un país o un subconjunto). Marcar un país o subconjunto entero marca <b>todas<\/b> sus muestras, sea cual sea el ajuste de los filtros. Las atípicas y las muestras low-res (nombres con <b>_O<\/b>, <b>O1<\/b>… o <b>low_res<\/b>) solo aparecen si las marcas.","cardScale":"Escala de color","dynLabel":"Adaptar la escala a las muestras visibles (recolorea al hacer zoom)","scaleType":"Tipo de escala","scaleLinear":"Lineal — de la más cercana a la más lejana","scaleRank":"Por rango — colores repartidos por igual","distUnit":"Unidad de distancia","unitRaw":"Distancia G25 sin procesar","unitVaha":"× 100 (estilo Vahaduo)","spectrumHelp":"Espectro, de la más cercana a la más lejana: verde, amarillo, naranja, rojo, morado, índigo, azul.","cardAppear":"Apariencia","markerSize":"Tamaño de los marcadores","markerSizeSub":"Tamaño en el mapa del mundo entero; los marcadores crecen al acercar el zoom.","edgeSoft":"Suavidad de los bordes (muestras modernas)","opacity":"Opacidad","spread":"Separar los puntos superpuestos","baseMap":"Mapa base","labelsOn":"Nombres de lugares en inglés (integrados)","refLabels":"Etiquetas más detalladas (Esri)","refLabelsSub":"Mapas Claro, Oscuro y Satélite · se usan los nombres de Esri en lugar de los integrados","refLabelsTip":"Las etiquetas más detalladas solo están disponibles para los mapas Claro, Oscuro y Satélite","labelsTip":"Este mapa ya muestra sus propios nombres de lugares","cardNear":"Más cercanos / más lejanos","nearFirst":"Primero los más cercanos","farFirst":"Primero los más lejanos","nearTabSamples":"Muestras","nearTabCountries":"Países","nearColCountry":"País","nearColN":"Muest.","nearColAvg":"Media","nearCNote":"Distancia media de las muestras de cada país a tu selección. Solo cuentan las muestras que se ven en el mapa; las que has marcado quedan fuera. Haz clic en un país para hacer zoom en él.","nearHint":"Marca muestras o un país en el panel Muestras para ver la clasificación.","loadFirst":"Carga primero los datos.","noSamples":"No hay muestras que mostrar.","splitAria":"Cambiar el tamaño del panel lateral","splitTip":"Arrastra para cambiar el tamaño del panel lateral · doble clic para restablecer","zoomIn":"Acercar","zoomOut":"Alejar","btnSideTip":"Mostrar u ocultar el panel lateral","btnUpload":"Subir","btnUploadTip":"Subir archivos de datos","btnFit":"Ajustar","btnFitTip":"Ajustar la vista a las muestras","btnPngTip":"Guardar la vista actual como PNG","btnCsvTip":"Exportar las distancias a CSV","legTitle":"Distancia genética","legDir":"más cercana → más lejana","busy":"Calculando distancias…","upTitle":"Sube tus muestras","upIntro":"Suelta uno o varios archivos de texto G25. Cada línea debe tener el nombre de la muestra terminado en <b>latitud_longitud<\/b>, seguido de las 25 coordenadas. Los archivos se procesan en tu navegador y nunca se suben a ningún otro sitio.","dropTitle":"Suelta aquí los archivos o haz clic para examinar","dropSub":"también varios archivos a la vez","btnBuild":"Crear el mapa","btnUpdate":"Actualizar el mapa","btnClose":"Cerrar","reading":"leyendo…","rowsTxt":"filas","rmFile":"Quitar el archivo","upReady":"Muestras listas: {n}","upNoCoord":" · sin coordenadas (omitidas): {n}","upInvalid":" · filas no válidas (omitidas): {n}","tNoCoordFile":"{f}: muestras sin coordenadas omitidas: {n}","tNoValid":"{f}: ninguna fila válida con coordenadas","tReadFail":"No se pudo leer {f}","tMapReady":"Mapa listo — muestras: {n}","tLoadFirst":"Carga primero los datos","tPngFail":"No se pudo guardar el PNG: {e}","tagHist":"Antigua","tagModern":"Moderna","tagOutlier":"Atípica","tagLow":"Low-Res","tagRef":"Referencia","tipCountry":"País","tipLoc":"Ubicación","tipDist":"Distancia","tipDistAvg":"Distancia media","tipNotUsed":"(no se usa en los cálculos)","tipNearestRef":"Referencia más cercana","tipOverlap":"+{n} superpuestas","selLoad":"Carga los datos para empezar","selNone":"Ninguna selección","selNoneSub":" · el mapa no está coloreado","selCount_one":"<b>{n}<\/b> muestra seleccionada","selCount_other":"<b>{n}<\/b> muestras seleccionadas","selCountries_one":" · {n} país","selCountries_other":" · {n} países","tipTickCountry":"Marcar el país entero (todas sus muestras modernas + antiguas)","subM":"Modernas","subH":"Antiguas","subO":"Atípicas / Low-Res","subOs":"Atípica / Low-Res","offUnlessTicked":"solo si se marca","subOTip":"Las atípicas y las muestras low-res quedan excluidas, a menos que las marques","locTip":"Mostrar en el mapa","cTag":"país","searchNone":"No se encontró ninguna muestra ni país","searchMore":"+{n} muestras más — afina la búsqueda","xTipCountry":"Desmarcar todo lo seleccionado en este país","xTipSubset":"Desmarcar todo lo seleccionado en este grupo","xTipSample":"Desmarcar esta muestra","xMore":"+{n} muestras más seleccionadas en este grupo — desmarca el grupo para quitarlas","base_none":"Sin teselas (contorno simple sin conexión)","base_light":"Claro (lienzo gris de Esri)","base_dark":"Oscuro (lienzo gris oscuro de Esri)","base_satellite":"Satélite (imágenes de Esri)","base_streets":"Calles (Esri)","base_topo":"Topográfico (Esri)","base_osm":"OpenStreetMap (nombres en el idioma local)","attrOffline":"Mapa base no disponible (¿sin conexión?) — se muestra un contorno simple","unitKm":" km","unitM":" m","legAll":"todas las muestras","legVis":"muestras visibles","legRank":" · rango","refFrom":"Desde {name}","refTo":"Más cercana de {n} muestras: {list}{more}","refToAvg":"Distancia media a {n} muestras: {list}{more}","refMore":" +{k} más","btnHelp":"Guía","btnHelpTip":"Mostrar el recorrido guiado","btnDonate":"Donar","btnDonateTip":"Apoya este sitio gratuito","supTitle":"Gratis y sin anuncios","supText":"Si esta herramienta te ha sido útil, una pequeña donación en criptomonedas es un agradecimiento bienvenido (opcional).","supBtn":"Donar","lnkAbout":"Acerca de y cómo funciona","lnkPrivacy":"Privacidad","tPngNoTiles":"El PNG se guardó sin las teselas del mapa (reglas de seguridad del navegador).","dnTitle":"Apoya G25 GeoMap","dnIntro":"Este sitio es <b>gratuito<\/b> y <b>sin anuncios<\/b>. Si te resulta útil, una pequeña donación en criptomonedas es una forma bienvenida de dar las gracias: totalmente opcional. ¡Se agradece cualquier cantidad!","dnAsset":"Moneda y red","dnAmount":"Cantidad","dnAmtPh":"Escribe cualquier cantidad","dnWallet":"Abrir mi billetera","dnWC":"WalletConnect (billetera en el móvil)","dnWcInfo":"Una biblioteca de billeteras de terceros solo se carga si haces clic aquí.","dnOr":"O copia la dirección","dnCopy":"Copiar dirección","dnCopied":"¡Copiado!","dnQrAlt":"Código QR de la dirección","dnNetLine":"{asset} en {net}","dnWarn":"Envía a esta dirección solo <b>{asset}<\/b> en la red <b>{net}<\/b>. Los fondos enviados por otra red podrían perderse.","dnAll":"Todas las direcciones","dnAllEvm":"Ethereum y BNB Smart Chain (misma dirección)","dnNote":"Las donaciones son voluntarias y no son reembolsables, y el sitio sigue siendo gratuito en cualquier caso. Las transferencias de criptomonedas no se pueden deshacer: comprueba bien la red antes de enviar.","dnTrust":"¿Usas Trust Wallet en el móvil? <a href=\"{u}\">Abre esta página en la app<\/a> para pagar con un toque.","dnNeedAmt":"Escribe primero una cantidad.","dnBadAmt":"Esa cantidad no es válida.","dnDec":"{asset} admite como máximo {d} decimales.","dnNoWallet":"No se encontró ninguna billetera en el navegador de este dispositivo. Usa WalletConnect, escanea el código QR con tu app de billetera o copia la dirección.","dnConnecting":"Esperando a tu billetera…","dnSwitching":"Cambiando a {net}…","dnConfirm":"Confirma en tu billetera el envío de {amt} {asset}.","dnSent":"Transacción enviada — ¡muchas gracias!","dnExplorer":"Ver en el explorador de bloques","dnCancelled":"Cancelado en la billetera — no se envió nada.","dnFail":"No se pudo completar: {e}","dnOpened":"Enlace de la billetera abierto. Si no pasa nada, escanea el código QR o copia la dirección.","dnNoAmtNote":"No se ha fijado ninguna cantidad — la escribirás en tu billetera.","dnWcLoading":"Cargando WalletConnect…","dnWcFail":"No se pudo cargar WalletConnect (problema de conexión o bloqueado). Copia la dirección en su lugar.","dnWcEvm":"WalletConnect solo funciona con activos de Ethereum / BNB Smart Chain.","dnNoBig":"Este navegador es demasiado antiguo para pagar desde la página. Copia la dirección.","dnDecMismatch":"Los decimales del token no coinciden con lo esperado, así que el pago se detuvo por seguridad.","dnAmbig":"Escribe la cantidad sin separadores de miles — por ejemplo, 1000 — y usa el punto para los decimales (1.5).","dnBigAmt":"Esa cantidad es demasiado grande.","dnNoAnswer":"Tu billetera no ha respondido por ahora. Si en la billetera sigue abierta una solicitud, revísala antes de volver a intentarlo.","dnSentNoId":"Tu billetera informó de que se envió correctamente, pero no devolvió ningún ID de transacción — revisa su historial.","dnChainFail":"La billetera no cambió a {net}, así que no se envió nada. Cambia de red en la billetera e inténtalo de nuevo.","tourStep":"Paso {i} de {n}","tourNext":"Siguiente","tourBack":"Atrás","tourSkip":"Saltar el recorrido","tourDone":"Listo","tourDonate":"Abrir la ventana de donaciones","tour0t":"Te damos la bienvenida a G25 GeoMap","tour0b":"Una herramienta gratuita que colorea un mapa del mundo según la <b>distancia genética<\/b> (coordenadas G25) a las muestras que elijas. Este breve recorrido (alrededor de un minuto) te muestra cómo funciona todo. Puedes volver a abrirlo en cualquier momento con el botón <b>Guía<\/b>.","tour1t":"1 · Los datos","tour1b":"El mapa incluye su propio conjunto de datos de muestras Global25 (G25), modernas y antiguas, cada una situada en su latitud y longitud. No hay nada que subir: los datos se cargan al abrir la página y todo lo que haces se ejecuta <b>en tu navegador<\/b>. El panel muestra cuántas muestras y países se han cargado.","tour2t":"2 · Elige las muestras de referencia","tour2b":"Marca un país entero o muestras sueltas: usa el cuadro de búsqueda o haz clic en los puntos del mapa. Cada una de las demás muestras se colorea según su distancia a la <b>muestra marcada más cercana<\/b>. Las muestras marcadas se reúnen en una lista aparte, donde puedes plegar grupos enteros.","tour3t":"3 · Lee el mapa","tour3b":"Los colores van de la más cercana a la más lejana, como indica la leyenda. Pasa el cursor sobre un punto para ver su nombre y su distancia, desplázate para acercar y arrastra para moverte. Los puntos siguen grises hasta que marcas algo.","tour4t":"4 · Filtra lo que se muestra","tour4b":"Muestra u oculta las muestras modernas y antiguas y filtra por prefijo de la fuente. Las muestras que has marcado siempre se ven y siguen contando, sea cual sea el ajuste de los filtros.","tour5t":"5 · Escala de color y apariencia","tour5b":"Elige una escala lineal o por rango y distancias sin procesar o ×100, y deja que la escala se adapte a lo que hay en pantalla al hacer zoom. En <b>Apariencia<\/b> puedes cambiar el tamaño de los marcadores, la opacidad y el mapa base.","tour6t":"6 · Más cercanas y más lejanas","tour6b":"Una clasificación de las muestras más cercanas a tu selección, o más lejanas de ella. La pestaña «Países» clasifica países enteros según la media de sus muestras. Haz clic en un nombre para volar hasta allí en el mapa.","tour7t":"7 · Guarda los resultados","tour7b":"Guarda la vista actual como imagen <b>PNG<\/b> (con su leyenda) o exporta todas las distancias como tabla <b>CSV<\/b>.","tour8t":"Apoya el sitio","tour8b":"G25 GeoMap es gratuito y no tiene anuncios. Si te ha sido útil y quieres dar las gracias, puedes donar una pequeña cantidad en criptomonedas: abre tu billetera con un clic, o simplemente copia una dirección. Es totalmente opcional. ¿Has encontrado un problema o tienes una idea? El botón <b>Opiniones<\/b> es para ti. ¡Gracias por la visita!","dnNoTron":"No se encontró TronLink en este navegador. Escanea el código QR con una billetera TRON (TronLink, Trust Wallet, la app de un exchange…) o copia la dirección.","dnTronLock":"Tu billetera TronLink está bloqueada o no está conectada a este sitio. Desbloquéala, permite el acceso e inténtalo de nuevo.","dnTronNet":"TronLink está en una red de pruebas. Cambia a TRON Mainnet e inténtalo de nuevo: no se envió nada.","dlLoading":"Cargando el conjunto de datos…","dlFail":"No se pudo cargar el conjunto de datos. Comprueba tu conexión e inténtalo de nuevo.","dlRetry":"Reintentar","btnFeedback":"Opiniones","btnFeedbackTip":"Enviar una opinión, una crítica o una sugerencia","lnkFeedback":"Opiniones y sugerencias","stickerHide":"Ocultar la mascota","pageTitle":"G25 GeoMap – Mapa de calor gratuito de distancia genética G25","langLoadFail":"No se pudo cargar el idioma «{name}». Comprueba tu conexión e inténtalo de nuevo."};   // website build: that language's texts, carried inside its own page (no extra download)
+var PAGE_PACK={"subtitle":"Distancia genética en un mapa del mundo","themeTip":"Cambiar entre tema claro y oscuro","langLabel":"Idioma de la interfaz","cardLang":"Idioma","cardData":"Datos","stSamples":"muestras","stCountries":"países","stFile_one":"archivo","stFile_other":"archivos","btnAddFiles":"Subir o añadir archivos","cardSample":"Muestras","sampleHelp":"Marca un país entero o muestras sueltas. Cada una de las demás muestras se colorea según su distancia a la <b>muestra marcada más cercana<\/b>. Si no hay nada marcado, el mapa no se colorea.","distModeLab":"Distancia a las muestras marcadas","dmNear":"Muestra marcada más cercana","dmAvg":"Media de todas las marcadas","sampleHelpAvg":"Marca un país entero o muestras sueltas. Cada una de las demás muestras se colorea según su <b>distancia media a todas las muestras marcadas<\/b>: distancias de 0.1, 0.2 y 0.3, por ejemplo, dan 0.2. Si no hay nada marcado, el mapa no se colorea.","searchPh":"Muestra o país, p. ej. italian naples","btnClear":"Limpiar","selToggleTip":"Mostrar u ocultar la lista de muestras seleccionadas","allCountries":"Todos los países","treeEmpty":"Carga los datos para ver los países","clickSelLabel":"Elige muestras haciendo clic en el mapa","clickSelSub":"Clic = solo esa muestra · Ctrl / ⌘ / Shift + clic = añadir o quitar","cardFilters":"Filtros de muestras","fModern":"Muestras modernas","fHist":"Muestras antiguas","srcPrefix":"Prefijo de la fuente","filterHelp":"Un grupo desactivado se oculta y se excluye del cálculo, salvo las muestras marcadas en el panel <b>Muestras<\/b>: esas siempre se muestran y se usan, sin importar cómo se hayan marcado (una a una, o mediante un país o un subconjunto). Marcar un país o subconjunto entero marca <b>todas<\/b> sus muestras, sea cual sea el ajuste de los filtros. Las atípicas y las muestras low-res (nombres con <b>_O<\/b>, <b>O1<\/b>… o <b>low_res<\/b>) solo aparecen si las marcas.","cardScale":"Escala de color","dynLabel":"Ajustar los colores a las muestras en pantalla","dynHelp":"Activado: los colores se reparten solo entre las muestras que ves, así se notan las pequeñas diferencias, y cambian al hacer zoom o mover el mapa. Desactivado: se basan en todas las muestras y no cambian al hacer zoom.","scaleType":"Tipo de escala","scaleLinear":"Lineal — de la más cercana a la más lejana","scaleRank":"Por rango — colores repartidos por igual","distUnit":"Unidad de distancia","unitRaw":"Distancia G25 sin procesar","unitVaha":"× 100 (estilo Vahaduo)","spectrumHelp":"Espectro, de la más cercana a la más lejana: verde, amarillo, naranja, rojo, morado, índigo, azul.","cardAppear":"Apariencia","markerSize":"Tamaño de los marcadores","markerSizeSub":"Tamaño en el mapa del mundo entero; los marcadores crecen al acercar el zoom.","edgeSoft":"Suavidad de los bordes (muestras modernas)","opacity":"Opacidad","spread":"Separar los puntos superpuestos","baseMap":"Mapa base","labelsOn":"Nombres de lugares en inglés (integrados)","refLabels":"Etiquetas más detalladas (Esri)","refLabelsSub":"Mapas Claro, Oscuro y Satélite · se usan los nombres de Esri en lugar de los integrados","refLabelsTip":"Las etiquetas más detalladas solo están disponibles para los mapas Claro, Oscuro y Satélite","labelsTip":"Este mapa ya muestra sus propios nombres de lugares","cardNear":"Más cercanos / más lejanos","nearFirst":"Primero los más cercanos","farFirst":"Primero los más lejanos","nearTabSamples":"Muestras","nearTabCountries":"Países","nearColCountry":"País","nearColN":"Muest.","nearColAvg":"Media","nearCNote":"Distancia media de las muestras de cada país a tu selección. Solo cuentan las muestras que se ven en el mapa; las que has marcado quedan fuera. Haz clic en un país para hacer zoom en él.","nearHint":"Marca muestras o un país en el panel Muestras para ver la clasificación.","loadFirst":"Carga primero los datos.","noSamples":"No hay muestras que mostrar.","splitAria":"Cambiar el tamaño del panel lateral","splitTip":"Arrastra para cambiar el tamaño del panel lateral · doble clic para restablecer","zoomIn":"Acercar","zoomOut":"Alejar","btnSideTip":"Mostrar u ocultar el panel lateral","sheetGrip":"Altura del panel: toca para ampliar o reducir, arrastra hacia abajo para cerrar","btnUpload":"Subir","btnUploadTip":"Subir archivos de datos","btnFit":"Ajustar","btnFitTip":"Ajustar la vista a las muestras","btnPngTip":"Guardar la vista actual como PNG","btnCsvTip":"Exportar las distancias a CSV","legTitle":"Distancia genética","legDir":"más cercana → más lejana","busy":"Calculando distancias…","upTitle":"Sube tus muestras","upIntro":"Suelta uno o varios archivos de texto G25. Cada línea debe tener el nombre de la muestra terminado en <b>latitud_longitud<\/b>, seguido de las 25 coordenadas. Los archivos se procesan en tu navegador y nunca se suben a ningún otro sitio.","dropTitle":"Suelta aquí los archivos o haz clic para examinar","dropSub":"también varios archivos a la vez","btnBuild":"Crear el mapa","btnUpdate":"Actualizar el mapa","btnClose":"Cerrar","reading":"leyendo…","rowsTxt":"filas","rmFile":"Quitar el archivo","upReady":"Muestras listas: {n}","upNoCoord":" · sin coordenadas (omitidas): {n}","upInvalid":" · filas no válidas (omitidas): {n}","tNoCoordFile":"{f}: muestras sin coordenadas omitidas: {n}","tNoValid":"{f}: ninguna fila válida con coordenadas","tReadFail":"No se pudo leer {f}","tMapReady":"Mapa listo — muestras: {n}","tLoadFirst":"Carga primero los datos","tPngFail":"No se pudo guardar el PNG: {e}","tagHist":"Antigua","tagModern":"Moderna","tagOutlier":"Atípica","tagLow":"Low-Res","tagRef":"Referencia","tipCountry":"País","tipLoc":"Ubicación","tipDist":"Distancia","tipDistAvg":"Distancia media","tipNotUsed":"(no se usa en los cálculos)","tipNearestRef":"Referencia más cercana","tipOverlap":"+{n} superpuestas","selLoad":"Carga los datos para empezar","selNone":"Ninguna selección","selNoneSub":" · el mapa no está coloreado","selCount_one":"<b>{n}<\/b> muestra seleccionada","selCount_other":"<b>{n}<\/b> muestras seleccionadas","selCountries_one":" · {n} país","selCountries_other":" · {n} países","tipTickCountry":"Marcar el país entero (todas sus muestras modernas + antiguas)","subM":"Modernas","subH":"Antiguas","subO":"Atípicas / Low-Res","subOs":"Atípica / Low-Res","offUnlessTicked":"solo si se marca","subOTip":"Las atípicas y las muestras low-res quedan excluidas, a menos que las marques","locTip":"Mostrar en el mapa","cTag":"país","searchNone":"No se encontró ninguna muestra ni país","searchMore":"+{n} muestras más — afina la búsqueda","xTipCountry":"Desmarcar todo lo seleccionado en este país","xTipSubset":"Desmarcar todo lo seleccionado en este grupo","xTipSample":"Desmarcar esta muestra","xMore":"+{n} muestras más seleccionadas en este grupo — desmarca el grupo para quitarlas","base_none":"Sin teselas (contorno simple sin conexión)","base_light":"Claro (lienzo gris de Esri)","base_dark":"Oscuro (lienzo gris oscuro de Esri)","base_satellite":"Satélite (imágenes de Esri)","base_streets":"Calles (Esri)","base_topo":"Topográfico (Esri)","base_osm":"OpenStreetMap (nombres en el idioma local)","attrOffline":"Mapa base no disponible (¿sin conexión?) — se muestra un contorno simple","unitKm":" km","unitM":" m","legAll":"todas las muestras","legVis":"muestras visibles","legRank":" · rango","refFrom":"Desde {name}","refTo":"Más cercana de {n} muestras: {list}{more}","refToAvg":"Distancia media a {n} muestras: {list}{more}","refMore":" +{k} más","btnHelp":"Guía","btnHelpTip":"Mostrar el recorrido guiado","btnDonate":"Donar","btnDonateTip":"Apoya este sitio gratuito","supTitle":"Gratis y sin anuncios","supText":"Si esta herramienta te ha sido útil, una pequeña donación en criptomonedas es un agradecimiento bienvenido (opcional).","supBtn":"Donar","lnkAbout":"Acerca de y cómo funciona","lnkPrivacy":"Privacidad","tPngNoTiles":"El PNG se guardó sin las teselas del mapa (reglas de seguridad del navegador).","dnTitle":"Apoya G25 GeoMap","dnIntro":"Este sitio es <b>gratuito<\/b> y <b>sin anuncios<\/b>. Si te resulta útil, una pequeña donación en criptomonedas es una forma bienvenida de dar las gracias: totalmente opcional. ¡Se agradece cualquier cantidad!","dnAsset":"Moneda y red","dnAmount":"Cantidad","dnAmtPh":"Escribe cualquier cantidad","dnWallet":"Abrir mi billetera","dnWC":"WalletConnect (billetera en el móvil)","dnWcInfo":"Una biblioteca de billeteras de terceros solo se carga si haces clic aquí.","dnOr":"O copia la dirección","dnCopy":"Copiar dirección","dnCopied":"¡Copiado!","dnQrAlt":"Código QR de la dirección","dnNetLine":"{asset} en {net}","dnWarn":"Envía a esta dirección solo <b>{asset}<\/b> en la red <b>{net}<\/b>. Los fondos enviados por otra red podrían perderse.","dnAll":"Todas las direcciones","dnAllEvm":"Ethereum y BNB Smart Chain (misma dirección)","dnNote":"Las donaciones son voluntarias y no son reembolsables, y el sitio sigue siendo gratuito en cualquier caso. Las transferencias de criptomonedas no se pueden deshacer: comprueba bien la red antes de enviar.","dnTrust":"¿Usas Trust Wallet en el móvil? <a href=\"{u}\">Abre esta página en la app<\/a> para pagar con un toque.","dnNeedAmt":"Escribe primero una cantidad.","dnBadAmt":"Esa cantidad no es válida.","dnDec":"{asset} admite como máximo {d} decimales.","dnNoWallet":"No se encontró ninguna billetera en el navegador de este dispositivo. Usa WalletConnect, escanea el código QR con tu app de billetera o copia la dirección.","dnConnecting":"Esperando a tu billetera…","dnSwitching":"Cambiando a {net}…","dnConfirm":"Confirma en tu billetera el envío de {amt} {asset}.","dnSent":"Transacción enviada — ¡muchas gracias!","dnExplorer":"Ver en el explorador de bloques","dnCancelled":"Cancelado en la billetera — no se envió nada.","dnFail":"No se pudo completar: {e}","dnOpened":"Enlace de la billetera abierto. Si no pasa nada, escanea el código QR o copia la dirección.","dnNoAmtNote":"No se ha fijado ninguna cantidad — la escribirás en tu billetera.","dnWcLoading":"Cargando WalletConnect…","dnWcFail":"No se pudo cargar WalletConnect (problema de conexión o bloqueado). Copia la dirección en su lugar.","dnWcEvm":"WalletConnect solo funciona con activos de Ethereum / BNB Smart Chain.","dnNoBig":"Este navegador es demasiado antiguo para pagar desde la página. Copia la dirección.","dnDecMismatch":"Los decimales del token no coinciden con lo esperado, así que el pago se detuvo por seguridad.","dnAmbig":"Escribe la cantidad sin separadores de miles — por ejemplo, 1000 — y usa el punto para los decimales (1.5).","dnBigAmt":"Esa cantidad es demasiado grande.","dnNoAnswer":"Tu billetera no ha respondido por ahora. Si en la billetera sigue abierta una solicitud, revísala antes de volver a intentarlo.","dnSentNoId":"Tu billetera informó de que se envió correctamente, pero no devolvió ningún ID de transacción — revisa su historial.","dnChainFail":"La billetera no cambió a {net}, así que no se envió nada. Cambia de red en la billetera e inténtalo de nuevo.","tourStep":"Paso {i} de {n}","tourNext":"Siguiente","tourBack":"Atrás","tourSkip":"Saltar el recorrido","tourDone":"Listo","tourDonate":"Abrir la ventana de donaciones","tour0t":"Te damos la bienvenida a G25 GeoMap","tour0b":"Una herramienta gratuita que colorea un mapa del mundo según la <b>distancia genética<\/b> (coordenadas G25) a las muestras que elijas. Este breve recorrido (alrededor de un minuto) te muestra cómo funciona todo. Puedes volver a abrirlo en cualquier momento con el botón <b>Guía<\/b>.","tour1t":"1 · Los datos","tour1b":"El mapa incluye su propio conjunto de datos de muestras Global25 (G25), modernas y antiguas, cada una situada en su latitud y longitud. No hay nada que subir: los datos se cargan al abrir la página y todo lo que haces se ejecuta <b>en tu navegador<\/b>. El panel muestra cuántas muestras y países se han cargado.","tour2t":"2 · Elige las muestras de referencia","tour2b":"Marca un país entero o muestras sueltas: usa el cuadro de búsqueda o haz clic en los puntos del mapa. Cada una de las demás muestras se colorea según su distancia a la <b>muestra marcada más cercana<\/b>. Las muestras marcadas se reúnen en una lista aparte, donde puedes plegar grupos enteros.","tour3t":"3 · Lee el mapa","tour3b":"Los colores van de la más cercana a la más lejana, como indica la leyenda. Pasa el cursor sobre un punto para ver su nombre y su distancia, desplázate para acercar y arrastra para moverte. Los puntos siguen grises hasta que marcas algo.","tour4t":"4 · Filtra lo que se muestra","tour4b":"Muestra u oculta las muestras modernas y antiguas y filtra por prefijo de la fuente. Las muestras que has marcado siempre se ven y siguen contando, sea cual sea el ajuste de los filtros.","tour5t":"5 · Escala de color y apariencia","tour5b":"Elige una escala lineal o por rango y distancias sin procesar o ×100. Al hacer zoom, los colores se ajustan a las muestras en pantalla (puedes desactivarlo). En <b>Apariencia<\/b> puedes cambiar el tamaño de los marcadores, la opacidad y el mapa base.","tour6t":"6 · Más cercanas y más lejanas","tour6b":"Una clasificación de las muestras más cercanas a tu selección, o más lejanas de ella. La pestaña «Países» clasifica países enteros según la media de sus muestras. Haz clic en un nombre para volar hasta allí en el mapa.","tour7t":"7 · Guarda los resultados","tour7b":"Guarda la vista actual como imagen <b>PNG<\/b> (con su leyenda) o exporta todas las distancias como tabla <b>CSV<\/b>.","tour8t":"Apoya el sitio","tour8b":"G25 GeoMap es gratuito y no tiene anuncios. Si te ha sido útil y quieres dar las gracias, puedes donar una pequeña cantidad en criptomonedas: abre tu billetera con un clic, o simplemente copia una dirección. Es totalmente opcional. ¿Has encontrado un problema o tienes una idea? El botón <b>Opiniones<\/b> es para ti. ¡Gracias por la visita!","dnNoTron":"No se encontró TronLink en este navegador. Escanea el código QR con una billetera TRON (TronLink, Trust Wallet, la app de un exchange…) o copia la dirección.","dnTronLock":"Tu billetera TronLink está bloqueada o no está conectada a este sitio. Desbloquéala, permite el acceso e inténtalo de nuevo.","dnTronNet":"TronLink está en una red de pruebas. Cambia a TRON Mainnet e inténtalo de nuevo: no se envió nada.","dlLoading":"Cargando el conjunto de datos…","dlFail":"No se pudo cargar el conjunto de datos. Comprueba tu conexión e inténtalo de nuevo.","dlRetry":"Reintentar","btnFeedback":"Opiniones","btnFeedbackTip":"Enviar una opinión, una crítica o una sugerencia","lnkFeedback":"Opiniones y sugerencias","stickerHide":"Ocultar la mascota","pageTitle":"G25 GeoMap – Mapa de calor gratuito de distancia genética G25","langLoadFail":"No se pudo cargar el idioma «{name}». Comprueba tu conexión e inténtalo de nuevo."};   // website build: that language's texts, carried inside its own page (no extra download)
 var URL_PINNED=false;                  // the address names a language (xx.html or ?lang=xx): it follows the visitor's choice
 function hasL(k){ return Object.prototype.hasOwnProperty.call(LANGS,k); }   // 'constructor' / '__proto__' in the stored language must not count as a language
 function hasX(k){ return Object.prototype.hasOwnProperty.call(LANGS_X,k); }
@@ -1620,16 +1661,19 @@ function minZ(){ return Math.max(0.6,Math.log(Math.max(W,10)/256)/Math.LN2); }
 var MAXZ=18;
 function clampView(){
   view.z=clamp(view.z,minZ(),MAXZ);
-  var w=ws(), hw=W/2/w, hh=H/2/w;
+  var w=ws(), hw=W/2/w, hh=H/2/w, pad=PAD/w;     // the part under the phone's sheet does not count as map
   view.cx=(hw>=0.5)?0.5:clamp(view.cx,hw,1-hw);
-  view.cy=(hh>=0.5)?0.5:clamp(view.cy,hh,1-hh);
+  view.cy=(hh-pad/2>=0.5)?0.5+pad/2:clamp(view.cy,hh,1-hh+pad);
 }
+// a fit must keep clear of the toolbar, the legend and the sheet while the sheet is open
+function fitMargins(){ return PAD?{t:56,b:PAD+70}:{t:0,b:0}; }
+function fitZoom(bw,bh){ var m=fitMargins(); return Math.min(Math.log(W*0.84/(256*bw))/Math.LN2, Math.log(Math.max(H-m.t-m.b,60)*0.84/(256*bh))/Math.LN2); }
+function fitShift(z){ var m=fitMargins(); return (m.b-m.t)/2/(256*Math.pow(2,z)); }   // how far the centre of the view goes down, in world units
 function fitTo(bounds,instant){
   var x0=bounds.x0,x1=bounds.x1,y0=bounds.y0,y1=bounds.y1;
   var bw=Math.max(x1-x0,1e-5), bh=Math.max(y1-y0,1e-5);
-  var z=Math.min(Math.log(W*0.84/(256*bw))/Math.LN2, Math.log(H*0.84/(256*bh))/Math.LN2);
-  z=clamp(z,minZ(),12);
-  startFly({z:z,cx:(x0+x1)/2,cy:(y0+y1)/2},instant);
+  var z=clamp(fitZoom(bw,bh),minZ(),12);
+  startFly({z:z,cx:(x0+x1)/2,cy:(y0+y1)/2+fitShift(z)},instant);
 }
 function fitAll(instant){
   if(!DS){ startFly({z:minZ(),cx:0.5,cy:0.5},true); return; }
@@ -1644,7 +1688,7 @@ function startFly(t,instant){
   fly={z0:view.z,cx0:view.cx,cy0:view.cy,z1:t.z,cx1:t.cx,cy1:t.cy,t0:performance.now(),dur:650};
 }
 function flyToSample(i,zoom){
-  highlight=i; startFly({z:Math.max(view.z,zoom||6),cx:DS.mx[i],cy:DS.my[i]},false); dirty=true;
+  highlight=i; var z=Math.max(view.z,zoom||6); startFly({z:z,cx:DS.mx[i],cy:DS.my[i]+fitShift(z)},false); dirty=true;
 }
 
 // =============== simple offline outline (used under the tiles and when tiles are unavailable)
@@ -1949,7 +1993,7 @@ function drawSamples(){
   if(DIST){
     if(S.dyn){
       var arr=[];
-      for(var a=0;a<n;a++){ if(VIS[a]&&calcOK[a]&&!isRef[a]&&showOK[a]){ var d=DIST[a]; if(d===d){ arr.push(d); if(d<lo)lo=d; if(d>hi)hi=d; } } }
+      for(var a=0;a<n;a++){ if(VIS[a]&&calcOK[a]&&!isRef[a]&&showOK[a]&&(!PAD||HY[a]<H-PAD)){ var d=DIST[a]; if(d===d){ arr.push(d); if(d<lo)lo=d; if(d>hi)hi=d; } } }
       have=arr.length>0; if(have&&S.scale==='rank'){ sorted=Float32Array.from(arr).sort(); }
     } else {
       if(!staticRange){
@@ -2025,7 +2069,7 @@ function tick(now){
   if(fly){
     var t=(now-fly.t0)/fly.dur; if(t>=1) t=1; var e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
     view.z=fly.z0+(fly.z1-fly.z0)*e; view.cx=fly.cx0+(fly.cx1-fly.cx0)*e; view.cy=fly.cy0+(fly.cy1-fly.cy0)*e;
-    if(t>=1) fly=null; clampView(); dirty=true; markMotion();
+    if(t>=1) fly=null; if(!fly||!fly.free) clampView(); dirty=true; markMotion();
   } else if(zoomAnim){
     var dz=zoomAnim.tz-view.z, k=1-Math.exp(-dt/75);
     if(Math.abs(dz)<0.003){ view.z=zoomAnim.tz; } else view.z+=dz*k;
@@ -2041,7 +2085,7 @@ function tick(now){
 function resize(){
   var rc=mainEl.getBoundingClientRect(); dpr=window.devicePixelRatio||1; W=Math.max(10,rc.width); H=Math.max(10,rc.height);
   cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); cv.style.width=W+'px'; cv.style.height=H+'px';
-  clampView(); dirty=true;
+  setPad(sheetPad(),false); clampView(); dirty=true;
 }
 
 // =============== interaction
@@ -2090,7 +2134,7 @@ cv.addEventListener('wheel',function(e){
   var w=ws(); zoomAnim.a={sx:p.x,sy:p.y,wx:view.cx+(p.x-W/2)/w,wy:view.cy+(p.y-H/2)/w};
   hoverList=[]; tip.style.display='none';
 },{passive:false});
-function zoomBy(dz){ fly=null; var a={sx:W/2,sy:H/2,wx:view.cx,wy:view.cy}; if(!zoomAnim) zoomAnim={tz:view.z,a:a}; zoomAnim.tz=clamp(zoomAnim.tz+dz,minZ(),MAXZ); zoomAnim.a=a; }
+function zoomBy(dz){ fly=null; var sy=(H-PAD)/2, a={sx:W/2,sy:sy,wx:view.cx,wy:view.cy+(sy-H/2)/ws()}; if(!zoomAnim) zoomAnim={tz:view.z,a:a}; zoomAnim.tz=clamp(zoomAnim.tz+dz,minZ(),MAXZ); zoomAnim.a=a; }
 $('zIn').addEventListener('click',function(){ zoomBy(1); });
 $('zOut').addEventListener('click',function(){ zoomBy(-1); });
 document.addEventListener('keydown',function(e){
@@ -2131,7 +2175,7 @@ function doHover(){
   if(ids.length>1){ h+='<div class="more"><b>'+esc(_('tipOverlap',{n:ids.length-1}))+'</b></div>'; for(var k=1;k<Math.min(ids.length,6);k++){ h+='<div class="more'+(LV?' l':'')+'">• '+bdn(esc(dispFull(ids[k])))+(DIST&&DIST[ids[k]]===DIST[ids[k]]&&!isRef[ids[k]]?'  ['+fmtD(DIST[ids[k]])+']':'')+'</div>'; } if(ids.length>6) h+='<div class="more">…</div>'; }
   tip.innerHTML=h; tip.style.display='block';
   var tw2=tip.offsetWidth, th=tip.offsetHeight, tx=mouse.x+18, ty=mouse.y+18;
-  if(tx+tw2>W-8) tx=mouse.x-tw2-14; if(ty+th>H-8) ty=mouse.y-th-14;
+  if(tx+tw2>W-8) tx=mouse.x-tw2-14; if(ty+th>H-PAD-8) ty=mouse.y-th-14;
   tip.style.left=Math.max(8,tx)+'px'; tip.style.top=Math.max(8,ty)+'px';
 }
 function onClick(p,e){
@@ -2300,7 +2344,7 @@ function fitRefs(){
 }
 function ensureVisible(i){
   var w=ws(), px=W/2+(DS.mx[i]-view.cx)*w, py=H/2+(DS.my[i]-view.cy)*w;
-  if(px<40||px>W-40||py<70||py>H-40) flyToSample(i,Math.max(view.z,5));
+  if(px<40||px>W-40||py<70||py>H-(PAD?fitMargins().b:40)) flyToSample(i,Math.max(view.z,5));
 }
 function listClick(e){
   if(!DS||!SEL) return;
@@ -2322,7 +2366,7 @@ function listClick(e){
     selectionChanged();
   }
   else if(a==='pc'){ var turnOn=!isRef[i]; setSample(i,turnOn); selectionChanged(); if(turnOn) ensureVisible(i); }
-  else if(a==='loc'){ flyToSample(i,6); }
+  else if(a==='loc'){ sheetShowMap(); flyToSample(i,6); }
   else if(a==='ox'){ SEXP[c]=!SEXP[c]; renderSelTree(true); }                                       // Selected list: open / close a country
   else if(a==='osx'){ SEXPS[c+'|'+s]=!SEXPS[c+'|'+s]; renderSelTree(true); }                        // ... or one of its subsets
   else if(a==='xc'){ setGroup(c,0,false); setGroup(c,1,false); setGroup(c,2,false); selectionChanged(); }   // untick everything of a country
@@ -2393,8 +2437,8 @@ function flyToCountry(c){               // zoom the map to the shown samples of 
   for(s=0;s<g.length;s++) for(j=0;j<g[s].length;j++){ i=g[s][j]; if(!showOK[i]) continue; k++; x=DS.mx[i]; y=DS.my[i]; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
   if(!k) return;
   var bw=Math.max(x1-x0+0.02,1e-5), bh=Math.max(y1-y0+0.02,1e-5);
-  var z=clamp(Math.min(Math.log(W*0.84/(256*bw))/Math.LN2, Math.log(H*0.84/(256*bh))/Math.LN2),minZ(),7);
-  startFly({z:z,cx:(x0+x1)/2,cy:(y0+y1)/2},false); dirty=true;
+  var z=clamp(fitZoom(bw,bh),minZ(),7);
+  startFly({z:z,cx:(x0+x1)/2,cy:(y0+y1)/2+fitShift(z)},false); dirty=true;
 }
 function updateNearList(){
   var box=$('nearList'), cbox=$('nearCList'), info=$('nearInfo');
@@ -2412,14 +2456,14 @@ function updateNearList(){
   idx.forEach(function(i,k){
     var col=rgbCss(lutRgb(Math.round(clamp((DIST[i]-lo)/span,0,1)*(NB-1)))), d=document.createElement('div'); d.className='it';
     d.innerHTML='<span class="rk">'+(k+1)+'</span><span class="dot" style="background:'+col+';color:'+col+'"></span><span class="n" title="'+esc(dispFull(i))+'">'+bdn(esc(dispFull(i)))+'</span><small>'+fmtD(DIST[i])+'</small>';
-    d.onclick=function(){ flyToSample(i,6); }; box.appendChild(d); });
+    d.onclick=function(){ sheetShowMap(); flyToSample(i,6); }; box.appendChild(d); });
 }
 $('nvS').addEventListener('click',function(){ setNearView('samples'); });
 $('nvC').addEventListener('click',function(){ setNearView('countries'); });
-$('nearCList').addEventListener('click',function(e){ var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el) flyToCountry(+el.getAttribute('data-nc')); });
+$('nearCList').addEventListener('click',function(e){ var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el){ sheetShowMap(); flyToCountry(+el.getAttribute('data-nc')); } });
 $('nearCList').addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.key!==' ') return;
-  var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el){ e.preventDefault(); flyToCountry(+el.getAttribute('data-nc')); } });
+  var el=(e.target&&e.target.closest)?e.target.closest('[data-nc]'):null; if(el){ e.preventDefault(); sheetShowMap(); flyToCountry(+el.getAttribute('data-nc')); } });
 function refreshCounts(){
   var stat=function(n,k){ return '<div><b>'+nf(n)+'</b><span>'+esc(k)+'</span></div>'; };
   if(!DS){ $('dataStat').innerHTML=stat(0,_n('stSamples',0))+stat(0,_n('stCountries',0))+(SITE?'':stat(0,_n('stFile',0))); $('dataFiles').innerHTML=''; $('srcTab').innerHTML=''; $('sub').textContent=_('subtitle'); $('cModern').textContent='0'; $('cHist').textContent='0'; return; }
@@ -2480,6 +2524,89 @@ $('distMode').addEventListener('change',function(){ setDistMode($('distMode').va
 $('btnFit').addEventListener('click',function(){ fitAll(false); });
 $('btnTheme').addEventListener('click',function(){ applyTheme(theme==='dark'?'light':'dark',true); });
 $('btnSide').addEventListener('click',function(){ $('side').classList.toggle('collapsed'); setTimeout(resize,300); });
+
+// ----- phone: the panel is a sheet that comes up from the bottom. Closed = .collapsed on #side; open = half height,
+// or full height (.sheet-full on #app). PAD is the covered part of the map: the view moves up with the sheet.
+var SHEET_MQ=window.matchMedia?window.matchMedia('(max-width:760px) and (orientation:portrait),(max-width:480px)'):null, sheetAuto=false;
+function isSheet(){ return !!(SHEET_MQ&&SHEET_MQ.matches); }
+function sheetHalf(){ var a=$('app'); return Math.round(a.clientHeight*(parseFloat(getComputedStyle(a).getPropertyValue('--sheet-half'))||52)/100); }
+function sheetPad(){ return (isSheet()&&!$('side').classList.contains('collapsed'))?sheetHalf():0; }
+function setPad(p,animate){        // what was in the middle of the visible map stays in the middle of the visible map
+  if(p===PAD) return;
+  var d=(p-PAD)/2/ws(); PAD=p;
+  if(fly){ fly.cy0+=d; fly.cy1+=d; }
+  else if(animate){ var from=view.cy; view.cy+=d; clampView(); var to=view.cy; view.cy=from; fly={z0:view.z,cx0:view.cx,cy0:from,z1:view.z,cx1:view.cx,cy1:to,t0:performance.now(),dur:280,free:true}; }
+  else { view.cy+=d; clampView(); }
+  dirty=true;
+}
+function sheetState(){ return $('side').classList.contains('collapsed')?'closed':($('app').classList.contains('sheet-full')?'full':'half'); }
+function sheetFull(on){ sheetAuto=false; $('app').classList.toggle('sheet-full',!!on); }
+function sheetSet(st){ if(st==='closed') $('side').classList.add('collapsed'); else { sheetFull(st==='full'); $('side').classList.remove('collapsed'); } }
+function sheetShowMap(){ if(sheetState()==='full') sheetFull(false); }     // a jump on the map has to be visible
+function panelReveal(el,top){      // scroll the panel only (never the page) so that el is in view
+  var sc=el.closest('.side-scroll'); if(!sc) return;
+  var r=el.getBoundingClientRect(), b=sc.getBoundingClientRect();
+  sc.scrollTop+=r.top-b.top-((!top&&r.height<b.height)?(b.height-r.height)/2:6);
+}
+(function(){
+  var side=$('side'), app=$('app'), grip=$('sheetGrip'), drag=null, swallow=false;
+  function start(e){
+    if(!isSheet()||drag||e.button>0) return;
+    if(e.target.closest&&e.target.closest('button,a,input,select')) return;
+    drag={el:e.currentTarget,id:e.pointerId,y0:e.clientY,hist:[[e.timeStamp,e.clientY]],h0:side.offsetHeight,from:sheetState(),moved:false};
+    try{ drag.el.setPointerCapture(e.pointerId); }catch(err){}
+    side.classList.add('dragging');
+  }
+  function move(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var dy=e.clientY-drag.y0;
+    drag.hist.push([e.timeStamp,e.clientY]); if(drag.hist.length>12) drag.hist.shift();
+    if(!drag.moved&&Math.abs(dy)<6) return;
+    drag.moved=true; e.preventDefault();
+    app.style.setProperty('--sheet-h',Math.round(clamp(drag.h0-dy,90,app.clientHeight-60))+'px');
+  }
+  function end(e){
+    if(!drag||e.pointerId!==drag.id) return;
+    var d=drag; drag=null; side.classList.remove('dragging');
+    if(!d.moved){ app.style.removeProperty('--sheet-h'); return; }
+    swallow=true; setTimeout(function(){ swallow=false; },350);      // a drag is not a tap
+    var h=side.offsetHeight, half=sheetHalf(), full=app.clientHeight-60, st;
+    var q=d.hist, z=q[q.length-1], a=z, i=q.length-2;      // speed over the last tenth of a second, px per ms, down is positive
+    while(i>=0&&z[0]-q[i][0]<=120){ a=q[i]; i--; }
+    var v=(z[0]>a[0]&&e.timeStamp-z[0]<120)?(z[1]-a[1])/(z[0]-a[0]):0;      // a finger that rested before lifting is no flick
+    if(e.type!=='pointerup') st=d.from;
+    else if(v>0.4) st=(h>half+20)?'half':'closed';                   // flick down
+    else if(v<-0.4) st='full';                                       // flick up
+    else st=h<half*0.65?'closed':(h<(half+full)/2?'half':'full');
+    sheetSet(st);
+    if(st==='closed') setTimeout(function(){ app.style.removeProperty('--sheet-h'); },300);     // slide out at the height it has
+    else app.style.removeProperty('--sheet-h');
+  }
+  [grip,side.querySelector('.brand')].forEach(function(el){
+    el.addEventListener('pointerdown',start); el.addEventListener('pointermove',move);
+    el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  });
+  grip.addEventListener('click',function(){ if(swallow){ swallow=false; return; } sheetFull(sheetState()!=='full'); });
+  grip.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){ e.preventDefault(); sheetFull(sheetState()!=='full'); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sheetFull(true); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); if(sheetState()==='full') sheetFull(false); else sheetSet('closed'); }
+  });
+  side.addEventListener('focusin',function(e){       // typing in the search box: the keyboard takes the lower part, so go full height
+    var t=e.target; if(!isSheet()||!t.matches||!t.matches('input[type=text],input[type=search]')) return;
+    if(sheetState()!=='full'){ side.classList.add('dragging'); sheetFull(true); sheetAuto=true; void side.offsetHeight; side.classList.remove('dragging'); }     // no animation here
+    panelReveal(t.closest('.inpwrap')||t,true);
+    setTimeout(function(){ if(document.activeElement===t) panelReveal(t.closest('.inpwrap')||t,true); },300);
+  });
+  $('refList').addEventListener('click',function(e){     // picked a search result: show the map again
+    if(!sheetAuto||!isSheet()||!e.target.closest||!e.target.closest('[data-act="pc"],[data-act="cc"],[data-act="sc"],[data-act="loc"]')) return;
+    sheetFull(false); var a=document.activeElement; if(a&&a.tagName==='INPUT') a.blur();
+  });
+  if(window.MutationObserver) new MutationObserver(function(){
+    if(side.classList.contains('collapsed')) sheetFull(false);
+    var p=sheetPad(); document.documentElement.classList.toggle('sheet-open',p>0); setPad(p,true);
+  }).observe(side,{attributes:true,attributeFilter:['class']});
+})();
 
 // ----- resizable side panel: drag the thin handle between the panel and the map (double-click or Home = default width;
 // arrow keys = +-16 px, with Shift +-64 px). The width is kept in the --side-w CSS variable and remembered in this browser.
@@ -2558,11 +2685,14 @@ function legendToCanvas(g,cw,ch){
 }
 function renderPng(cb){
   function snap(){
-    draw();
-    var out=document.createElement('canvas'); out.width=cv.width; out.height=cv.height;
-    var g=out.getContext('2d'); g.drawImage(cv,0,0);
-    g.setTransform(dpr,0,0,dpr,0,0); legendToCanvas(g,W,H);
-    if(SITE) creditToCanvas(g,W,H);
+    var keep=PAD, out=document.createElement('canvas'); PAD=0;      // the saved picture includes what is under the sheet
+    try{
+      draw();
+      out.width=cv.width; out.height=cv.height;
+      var g=out.getContext('2d'); g.drawImage(cv,0,0);
+      g.setTransform(dpr,0,0,dpr,0,0); legendToCanvas(g,W,H);
+      if(SITE) creditToCanvas(g,W,H);
+    } finally { PAD=keep; dirty=true; }
     out.toBlob(cb,'image/png');
   }
   try{ snap(); }
@@ -3045,6 +3175,7 @@ function tourPlace(){
 function tourShow(i){
   tourI=i; var st=TOUR[i], n=TOUR.length, side=$('side'), small=window.innerWidth<=760;
   if(st.side){
+    if(small) sheetFull(false);
     side.classList.remove('collapsed');
     (st.t||[]).forEach(function(s){ var el=document.querySelector(s); if(el&&el.tagName==='DETAILS') el.open=true; });
   } else if(small&&st.t){ side.classList.add('collapsed'); }
@@ -3058,7 +3189,8 @@ function tourShow(i){
   if(st.k===2) tourPick();
   $('tourDon').style.display=st.don?'block':'none';
   var el=(st.side&&st.t)?document.querySelector(st.t[0]):null;
-  if(el){ try{ el.scrollIntoView({block:'center'}); }catch(e){} }
+  if(el&&small){ panelReveal(el); setTimeout(function(){ if(tourOn&&tourI===i){ panelReveal(el); tourPlace(); } },320); }
+  else if(el){ try{ el.scrollIntoView({block:'center'}); }catch(e){} }
   tourPlace(); setTimeout(tourPlace,60); setTimeout(tourPlace,340);
 }
 function startTour(){
@@ -3255,14 +3387,15 @@ function siteInit(){
 
 // =============== start
 window.addEventListener('resize',resize);
-if(window.ResizeObserver) new ResizeObserver(resize).observe(mainEl);
+if(window.ResizeObserver){ new ResizeObserver(resize).observe(mainEl);
+  new ResizeObserver(function(){ $('app').style.setProperty('--attr-h',$('attr').offsetHeight+'px'); }).observe($('attr')); }      // the legend sits above the map credit on a phone
 if(theme==='dark'&&S.base==='light') S.base='dark';
 applyLang(LANG,false); applyTheme(theme,false); setBase(S.base);
 renderTree(); updateSelUI();
-if(window.innerWidth<=760) $('side').classList.add('collapsed');
+if(window.innerWidth<=760){ var sd=$('side'); sd.style.transition='none'; sd.classList.add('collapsed'); void sd.offsetHeight; sd.style.transition=''; }
 resize(); initEngine(); renderPending(); fitAll(true); requestAnimationFrame(tick);
 if(SITE){ siteInit(); siteStart(); } else showUpload(true);
-window.__g25={get refView(){return refView;},get refDown(){return refDown;},get baseView(){return baseView;},get baseDown(){return baseDown;},effSize:effSize,ZG:ZG,S:S,get DS(){return DS;},get view(){return view;},addFiles:addFiles,applyFiles:applyFiles,draw:draw,setBase:setBase,applyTheme:applyTheme,recomputeDistances:recomputeDistances,get DIST(){return DIST;},get NEAR(){return NEAR;},get DAVG(){return DAVG;},setDistMode:setDistMode,selectionChanged:selectionChanged,get VIS(){return VIS;},get SX(){return SX;},get SY(){return SY;},get isRef(){return isRef;},get calcOK(){return calcOK;},get showOK(){return showOK;},get filtOK(){return filtOK;},get SEL(){return SEL;},getLabel:getLabel,labelHtml:labelHtml,rowTitle:rowTitle,get refCount(){return refCount;},fitAll:fitAll,zoomBy:zoomBy,renderPng:renderPng,lonLatAt:lonLatAt,ws:ws,get tilesOK(){return tilesOK;},get tilesErr(){return tilesErr;},renderSelTree:renderSelTree,applyLang:applyLang,get LANG(){return LANG;},get GE(){return GE;},get GT(){return GT;},get SEXP(){return SEXP;},get SEXPS(){return SEXPS;},t:_,tn:_n,get selVer(){return selVer;},get LV(){return LV;},fullName:fullName,dispFull:dispFull,ctryName:ctryName,shortLabel:shortLabel,foldTxt:foldTxt,nameHash:nameHash,syncLV:syncLV};
+window.__g25={get PAD(){return PAD;},get curRange(){return curRange;},get refView(){return refView;},get refDown(){return refDown;},get baseView(){return baseView;},get baseDown(){return baseDown;},effSize:effSize,ZG:ZG,S:S,get DS(){return DS;},get view(){return view;},addFiles:addFiles,applyFiles:applyFiles,draw:draw,setBase:setBase,applyTheme:applyTheme,recomputeDistances:recomputeDistances,get DIST(){return DIST;},get NEAR(){return NEAR;},get DAVG(){return DAVG;},setDistMode:setDistMode,selectionChanged:selectionChanged,get VIS(){return VIS;},get SX(){return SX;},get SY(){return SY;},get isRef(){return isRef;},get calcOK(){return calcOK;},get showOK(){return showOK;},get filtOK(){return filtOK;},get SEL(){return SEL;},getLabel:getLabel,labelHtml:labelHtml,rowTitle:rowTitle,get refCount(){return refCount;},fitAll:fitAll,zoomBy:zoomBy,renderPng:renderPng,lonLatAt:lonLatAt,ws:ws,get tilesOK(){return tilesOK;},get tilesErr(){return tilesErr;},renderSelTree:renderSelTree,applyLang:applyLang,get LANG(){return LANG;},get GE(){return GE;},get GT(){return GT;},get SEXP(){return SEXP;},get SEXPS(){return SEXPS;},t:_,tn:_n,get selVer(){return selVer;},get LV(){return LV;},fullName:fullName,dispFull:dispFull,ctryName:ctryName,shortLabel:shortLabel,foldTxt:foldTxt,nameHash:nameHash,syncLV:syncLV};
 })();
 </script>
 <noscript><div dir="ltr" style="max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#222;background:#fff">
