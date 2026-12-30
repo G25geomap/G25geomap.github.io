@@ -239,7 +239,7 @@ input.cb:disabled{opacity:.35;cursor:default}
 #scale .bar{height:6px;border:2px solid var(--ink-2);border-top:none;min-width:12px}
 #coord{position:absolute;inset-inline-end:16px;bottom:34px;z-index:3;padding:4px 10px;font-size:11.5px;color:var(--ink-2);border-radius:10px;font-variant-numeric:tabular-nums}
 #attr{position:absolute;inset-inline-end:16px;bottom:12px;z-index:3;font-size:10.5px;color:var(--ink-2);background:var(--glass);padding:2px 8px;border-radius:8px;max-width:60%}
-#busy{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:4;display:none;padding:7px 14px;border-radius:999px;font-weight:600;color:var(--ink-2)}
+#busy{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:4;display:none;white-space:nowrap;padding:7px 14px;border-radius:999px;font-weight:600;color:var(--ink-2)}
 #busy::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--accent);margin-inline-end:8px;vertical-align:-2px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 #tip{position:absolute;pointer-events:none;display:none;z-index:7;max-width:430px;padding:11px 13px;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:var(--shadow);font-size:12px;line-height:1.5}
@@ -390,6 +390,7 @@ html[dir=rtl] .dnunit{inset-inline-end:auto;inset-inline-start:12px}
 /* the mascot under the Donate button: a small corner of the map, always there */
 #dnSticker{position:absolute;z-index:24;width:98px;right:14px;top:64px;filter:drop-shadow(0 4px 7px rgba(10,16,44,.34));transition:transform .2s ease}
 #dnSticker[hidden]{display:none}
+#dnSticker.wait{visibility:hidden}
 #dnSticker .dnst{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;line-height:0}
 #dnSticker img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
 #dnSticker:hover{transform:translateY(-2px) rotate(-1.5deg)}
@@ -633,7 +634,7 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
 </details>
 
     <div class="supcard siteonly" id="supCard">
-      <div class="dnimg"><img src="assets/chibi-still.webp" width="367" height="332" alt="" loading="lazy" decoding="async"></div>
+      <div class="dnimg"><img src="assets/chibi-still.webp" width="367" height="332" alt="" loading="lazy" decoding="async" fetchpriority="low"></div>
       <div class="tx"><b data-i18n="supTitle">Free &amp; ad-free</b><span data-i18n="supText">If this tool helped you, a small crypto donation is a welcome thank-you (optional).</span><button class="btn" id="btnDonate2"><svg class="i"><use href="#i-heart"/></svg><span data-i18n="supBtn">Donate</span></button></div>
     </div>
     <div class="sitelinks siteonly"><a id="lnkAbout" href="about.html" data-i18n="lnkAbout">About &amp; how it works</a><span aria-hidden="true">&middot;</span><a id="lnkPrivacy" href="about.html#privacy" data-i18n="lnkPrivacy">Privacy</a><span aria-hidden="true">&middot;</span><a id="lnkFeedback" href="feedback.html" target="_blank" rel="noopener" data-i18n="lnkFeedback">Feedback &amp; suggestions</a></div>
@@ -659,8 +660,8 @@ html[dir=rtl] .it.ch .n{direction:rtl;text-align:start}
     <button class="tb donate siteonly" id="btnDonate" data-i18n-title="btnDonateTip" title="Support this free site"><svg class="i"><use href="#i-heart"/></svg><span data-i18n="btnDonate">Donate</span></button>
   </div>
 
-  <div id="dnSticker" class="siteonly">
-    <button type="button" class="dnst" id="dnStickerBtn" data-i18n-aria="btnDonateTip" aria-label="Support this free site"><picture><source srcset="assets/chibi-sm.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="assets/chibi-sm-still.webp" width="195" height="176" alt="" loading="lazy" decoding="async"></picture></button>
+  <div id="dnSticker" class="siteonly wait">
+    <button type="button" class="dnst" id="dnStickerBtn" data-i18n-aria="btnDonateTip" aria-label="Support this free site"><picture><source data-srcset="assets/chibi-sm.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img data-src="assets/chibi-sm-still.webp" width="195" height="176" alt="" loading="lazy" decoding="async"></picture></button>
     <button type="button" class="dnx2" id="dnStickerX" data-i18n-aria="stickerHide" aria-label="Hide the mascot"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <div id="legend" class="glass"><div class="h"><b data-i18n="legTitle">Genetic distance</b><span id="legT"></span></div><div class="rf" id="legRef"></div><div class="bar" id="legBar"></div><div class="ends"><span id="legMin"></span><i data-i18n="legDir">nearest → farthest</i><span id="legMax"></span></div></div>
@@ -1401,15 +1402,18 @@ function splitLine(line){
   var seps=[',','\t',';']; for(var i=0;i<seps.length;i++){ if(line.indexOf(seps[i])>=0) return line.split(seps[i]).map(function(s){return s.trim();}); }
   return line.split(/\s+/);
 }
-function parseText(text){
+function parseText(text,bare){   // bare: every line is only a sample name, the numbers arrive in a second file (website)
   var lines=text.split(/\r?\n/), rows=[], skipped=0, noCoord=0;
   for(var li=0;li<lines.length;li++){
     var line=lines[li].replace(/^\uFEFF/,'').trim(); if(!line||line.charAt(0)==='#') continue;
-    var parts=splitLine(line); if(parts.length<26){ skipped++; continue; }
-    var vals=new Array(25), bad=false;
-    for(var k=0;k<25;k++){ var v=parseFloat(parts[parts.length-25+k]); if(isNaN(v)){bad=true;break;} vals[k]=v; }
-    if(bad){ skipped++; continue; }
-    var label=parts.slice(0,parts.length-25).join(',');
+    var vals=null, label=line;
+    if(!bare){
+      var parts=splitLine(line); if(parts.length<26){ skipped++; continue; }
+      var bad=false; vals=new Array(25);
+      for(var k=0;k<25;k++){ var v=parseFloat(parts[parts.length-25+k]); if(isNaN(v)){bad=true;break;} vals[k]=v; }
+      if(bad){ skipped++; continue; }
+      label=parts.slice(0,parts.length-25).join(',');
+    }
     var toks=label.split('_'), lat=NaN, lon=NaN, ci=-1;
     for(var i=toks.length-2;i>=0;i--){
       if(NUM.test(toks[i])&&NUM.test(toks[i+1])){ var la=+toks[i], lo=+toks[i+1]; if(Math.abs(la)<=90&&Math.abs(lo)<=180){ lat=la; lon=lo; ci=i; break; } }
@@ -1440,7 +1444,7 @@ function buildDataset(){
   var all=[]; FILES.forEach(function(f){ for(var i=0;i<f.rows.length;i++) all.push(f.rows[i]); });
   var n=all.length;
   if(!n){ DS=null; return; }
-  var cmap={}, cnames=[], d={n:n,name:new Array(n),nameLow:new Array(n),prefix:new Array(n),country:new Int32Array(n),hist:new Uint8Array(n),outl:new Uint8Array(n),low:new Uint8Array(n),sub:new Uint8Array(n),
+  var cmap={}, cnames=[], d={n:n,pending:FILES.some(function(f){ return f.bare; }),name:new Array(n),nameLow:new Array(n),prefix:new Array(n),country:new Int32Array(n),hist:new Uint8Array(n),outl:new Uint8Array(n),low:new Uint8Array(n),sub:new Uint8Array(n),
     lat:new Float64Array(n),lon:new Float64Array(n),mx:new Float64Array(n),my:new Float64Array(n),vals:new Float32Array(n*25),countries:[]};
   for(var i=0;i<n;i++){
     var r=all[i]; d.name[i]=r.name; d.nameLow[i]=r.name.toLowerCase(); d.prefix[i]=r.prefix||'other'; d.hist[i]=r.hist?1:0; d.outl[i]=r.outl?1:0; d.low[i]=r.low?1:0;
@@ -1448,7 +1452,7 @@ function buildDataset(){
     d.lat[i]=r.lat; d.lon[i]=r.lon; d.mx[i]=mercX(r.lon); d.my[i]=mercY(r.lat);
     if(!(r.country in cmap)){ cmap[r.country]=cnames.length; cnames.push(r.country); }
     d.country[i]=cmap[r.country];
-    for(var k=0;k<25;k++) d.vals[i*25+k]=r.vals[k];
+    if(r.vals) for(var k=0;k<25;k++) d.vals[i*25+k]=r.vals[k];
   }
   var cnt=new Array(cnames.length); for(var c=0;c<cnames.length;c++) cnt[c]={name:cnames[c],total:0,idx:[[],[],[]]};
   for(var j=0;j<n;j++){ var cc=cnt[d.country[j]]; cc.total++; cc.idx[d.sub[j]].push(j); }
@@ -1479,11 +1483,11 @@ function loadNames(code){           // -> Promise that never rejects: the names 
   if(!SITE||!hasNames(code)) return Promise.resolve(null);
   var N=NAMES[code]; if(N&&N.p) return N.p;
   N=NAMES[code]={st:'loading',p:null,d:null,lv:null};
-  N.p=fetch('data/names/'+code+'.json?v='+encodeURIComponent(NAMES_X[code].v||''),{credentials:'omit'})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(j){
-      if(!j||j.v!==1||!Array.isArray(j.names)||!j.countries||typeof j.countries!=='object'||typeof j.tag!=='string'||typeof j.low!=='string') throw new Error('bad names file');
-      N.d=j; N.st='ready'; return j;
+  N.p=keptText('data/names/'+code+'.json?v='+encodeURIComponent(NAMES_X[code].v||''))
+    .then(function(f){
+      var j; try{ j=JSON.parse(f.text); }catch(e){ f.drop(); throw e; }
+      if(!j||j.v!==1||!Array.isArray(j.names)||!j.countries||typeof j.countries!=='object'||typeof j.tag!=='string'||typeof j.low!=='string'){ f.drop(); throw new Error('bad names file'); }
+      f.keep(); N.d=j; N.st='ready'; return j;
     })
     .then(function(j){ if(LANG===code&&DS&&syncLV()) refreshNames(); return j; })    // it arrived after the page was already drawn
     .catch(function(){ N.st='error'; N.p=null; return null; });                       // the page keeps the canonical names
@@ -1570,10 +1574,15 @@ function initEngine(){
   }catch(err){ worker=null; core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd,avgd:avgd};')(); if(DS) core.init(DS.vals,DS.n); }
 }
 function sendInit(){
+  if(DS.pending) return;      // the numbers are not here yet; fillNumbers() calls again
   if(worker){ worker.postMessage({t:'init',v:DS.vals.slice(),n:DS.n}); }
   else { if(!core) core=new Function(CORE_SRC+';return {init:init,one:one,setd:setd,avgd:avgd};')(); core.init(DS.vals,DS.n); }
 }
-function setBusy(b){ $('busy').style.display=b?'block':'none'; }
+function setBusy(b){
+  var el=$('busy'), k=(DS&&DS.pending)?'dlLoading':'busy';
+  if(el.getAttribute('data-i18n')!==k){ el.setAttribute('data-i18n',k); el.textContent=_(k); }
+  el.style.display=b?'block':'none';
+}
 function onResult(m){
   if(m.id!==jobId) return;
   setBusy(false);
@@ -1584,6 +1593,7 @@ function recomputeDistances(){
   computeDerived(); updateSelUI();
   var id=++jobId;
   if(!refCount){ DIST=null; NEAR=null; DAVG=false; if(worker) worker.postMessage({t:'stop',id:id}); setBusy(false); afterDistances(); return; }
+  if(DS.pending){ DIST=null; NEAR=null; DAVG=false; setBusy(true); afterDistances(); return; }     // computed as soon as the numbers are in
   var refs=[]; for(var i=0;i<DS.n;i++){ if(isRef[i]) refs.push(i); }
   setBusy(true);
   if(refs.length===1){
@@ -2459,7 +2469,7 @@ function flyToCountry(c){               // zoom the map to the shown samples of 
 function updateNearList(){
   var box=$('nearList'), cbox=$('nearCList'), info=$('nearInfo');
   box.style.display='none'; cbox.style.display='none'; $('nearCNote').style.display='none';
-  if(!DS||!DIST||!refCount){ info.style.display='block'; info.textContent=DS?_('nearHint'):_('loadFirst'); return; }
+  if(!DS||!DIST||!refCount){ info.style.display='block'; info.textContent=DS?((DS.pending&&refCount)?_('dlLoading'):_('nearHint')):_('loadFirst'); return; }
   var idx=[], lo=Infinity, hi=-Infinity;
   for(var i=0;i<DS.n;i++){ if(showOK[i]&&calcOK[i]&&!isRef[i]&&DIST[i]===DIST[i]){ idx.push(i); if(DIST[i]<lo)lo=DIST[i]; if(DIST[i]>hi)hi=DIST[i]; } }
   if(!idx.length){ info.style.display='block'; info.textContent=_('noSamples'); return; }
@@ -2721,11 +2731,13 @@ function renderPng(cb){
   }
 }
 $('btnPng').addEventListener('click',function(){
+  if(DS&&DS.pending&&refCount){ toast(_('dlLoading')); return; }     // the picture would be without its colours
   try{ renderPng(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='g25_geomap.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href);},1500); }); }
   catch(err){ toast(_('tPngFail',{e:err.message}),true); }
 });
 $('btnCsv').addEventListener('click',function(){
   if(!DS){ toast(_('tLoadFirst'),true); return; }
+  if(DS.pending&&refCount){ toast(_('dlLoading')); return; }
   var av=!!(DAVG&&DIST);   // average distances: the column says so and there is no "nearest reference" to name
   var out=['label,source,country,type,outlier,low_res,lat,lon,'+(av?'average_distance_raw':'distance_raw,nearest_reference')+(LV?',label_'+LV.code+',country_'+LV.code+(av?'':',nearest_reference_'+LV.code):'')];   // with a names file: the same columns first, then the names in that language
   for(var i=0;i<DS.n;i++){
@@ -3149,29 +3161,84 @@ async function dnWcClick(){
 }
 
 // ---- the built-in dataset: one file that lives on this site, read once when the page opens (nothing is uploaded, nothing is sent anywhere)
-var DATA_URL='data/AllG25.txt', DATA_NAME='G25 dataset', dataState='idle', dataP=null;   // DATA_NAME is never shown: the website's Data card has no file row
+var DATA_URL='data/samples.txt', VALUES_URL='data/values.txt', DATA_NAME='G25 dataset', dataState='idle', dataP=null;   // DATA_NAME is never shown: the website's Data card has no file row
+var DATA_V={"s":"98567fdbe4","v":"0ae57c493f","n":9384};      // website build: {s: version of the names file, v: version of the numbers file, n: number of samples}
+// The dataset's two files are kept in the browser's cache storage under an address that carries a hash of their content, so a returning visitor
+// does not download them again; a changed file has a new address, and the old copy is removed. keep() is called only after the text was accepted.
+function sameVersion(url,t){       // -> Promise: does the text match the version in its address? (first 10 hex digits of its SHA-1, as the build wrote it)
+  var m=/[?&]v=([0-9a-f]{10})$/.exec(url);
+  if(!m||!(window.crypto&&crypto.subtle&&window.TextEncoder)) return Promise.resolve(true);
+  return crypto.subtle.digest('SHA-1',new TextEncoder().encode(t)).then(function(h){
+    return Array.prototype.map.call(new Uint8Array(h,0,5),function(b){ return ('0'+b.toString(16)).slice(-2); }).join('')===m[1];
+  }).catch(function(){ return true; });
+}
+function keptText(url){            // -> Promise of {text, keep(), drop()}
+  var store; try{ store=window.caches.open('g25geomap-data').catch(function(){ return null; }); }catch(e){ store=Promise.resolve(null); }
+  return store.then(function(c){
+    return (c?c.match(url).catch(function(){ return null; }):Promise.resolve(null)).then(function(hit){
+      if(hit) return hit.text().then(function(t){ return {text:t,keep:function(){},drop:function(){ c.delete(url).catch(function(){}); }}; });
+      return fetch(url,{credentials:'omit'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(function(t){
+        return {text:t,drop:function(){},keep:function(){
+          if(!c) return;
+          var path=new URL(url,location.href).pathname;
+          sameVersion(url,t).then(function(same){
+            if(!same) return;       // an older or newer file than this page expects (a publish was under way): use it, but do not keep it
+            return c.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return new URL(k.url).pathname===path?c.delete(k):null; })); })
+              .then(function(){ return c.put(url,new Response(t)); });
+          }).catch(function(){});
+        }};
+      });
+    });
+  });
+}
 var dataKey='';                       // the text key of the card that is showing: a language switch while the card is open re-writes it
 function dataUI(kind,key){
   var el=$('dataLoad'); el.className=kind?'show '+kind:''; dataKey=kind?(key||''):'';
   if(!kind) return;
   $('dlMsg').textContent=dataKey?_(dataKey):''; $('dlRetry').style.display=(kind==='err')?'inline-flex':'none';
 }
+// The names come first (a sixth of the size): the dots, the lists and the search work as soon as they are in. The numbers follow; distances wait for them.
 function siteLoadData(){
   if(dataState==='loading'||dataState==='ready') return dataP;
-  dataState='loading'; dataUI('load','dlLoading');
+  dataState='loading';
+  var named=!!(DS&&DS.pending);              // the names are on the screen already (the numbers failed before): only the numbers are read again
+  if(named) dataUI(''); else dataUI('load','dlLoading');
   var np=loadNames(LANG);                 // the names of the language in use are fetched together with the data
-  dataP=fetch(DATA_URL,{credentials:'omit'})
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-    .then(function(text){ return new Promise(function(done){ setTimeout(function(){ done(text); },30); }); })   // let the loading card be drawn before the (short) parse
-    .then(function(text){ return Promise.race([np,new Promise(function(done){ setTimeout(done,2500); })]).then(function(){ return text; }); })   // wait (2.5 s at most) for the names, so that the first lists are not drawn in English and then changed
-    .then(function(text){
-      var r=parseText(text);
-      if(!r.rows.length) throw new Error('empty');
-      FILES.length=0; FILES.push({name:DATA_NAME,size:text.length,rows:r.rows,skipped:r.skipped,noCoord:r.noCoord});
-      applyFiles(true); dataState='ready'; dataUI('');
-    })
-    .catch(function(err){ dataState='error'; dataUI('err','dlFail'); });
+  var numbers=null, getNumbers=function(){ return numbers||(numbers=keptText(VALUES_URL+'?v='+(DATA_V.v||''))); };
+  var first=named?Promise.resolve():keptText(DATA_URL+'?v='+(DATA_V.s||'')).then(function(f){
+    getNumbers().catch(function(){});        // ask for the numbers at once, while the names are being shown (an error is handled below)
+    return new Promise(function(done){ setTimeout(done,30); })   // let the loading card be drawn before the (short) parse
+      .then(function(){ return Promise.race([np,new Promise(function(done){ setTimeout(done,2500); })]); })   // wait (2.5 s at most) for the translated names, so that the first drawing has them
+      .then(function(){
+        var r=parseText(f.text,true);
+        if(!r.rows.length||r.rows.length!==DATA_V.n){ f.drop(); throw new Error('bad names'); }
+        f.keep();
+        FILES.length=0; FILES.push({name:DATA_NAME,size:f.text.length,rows:r.rows,skipped:r.skipped,noCoord:r.noCoord,bare:true});
+        applyFiles(true); dataUI(''); tourPickNow();
+      });
+  });
+  dataP=first.then(getNumbers).then(function(f){ fillNumbers(f); dataState='ready'; stickerLoad(); })
+    .catch(function(err){ dataState='error'; setBusy(false); dataUI('err','dlFail'); stickerLoad(); });
   return dataP;
+}
+function fillNumbers(f){     // the second file: a check number for the names it belongs to, then 25 numbers a line, in the order of the names
+  var L=f.text.split('\n'), rows=FILES[0].rows, n=DS.n, i, k;
+  var bad=function(){ f.drop(); throw new Error('bad numbers'); };
+  if(L[L.length-1]==='') L.pop();
+  if(L.length!==n+1||rows.length!==n||L[0]!=='h'+nameHash()) bad();
+  for(i=0;i<n;i++){
+    var p=L[i+1].split(','), vals=new Array(25);
+    if(p.length!==25) bad();
+    for(k=0;k<25;k++){ var v=parseFloat(p[k]); if(v!==v) bad(); vals[k]=v; DS.vals[i*25+k]=v; }
+    rows[i].vals=vals;
+  }
+  f.keep(); FILES[0].bare=false; DS.pending=false;
+  sendInit(); recomputeDistances();
+}
+function stickerLoad(){      // the little mascot is decoration: its picture is fetched only after the data, so that it does not slow it down
+  var p=$('dnSticker'); if(p.hidden||!p.classList.contains('wait')) return;
+  var s=p.querySelector('source'), m=p.querySelector('img');
+  s.srcset=s.getAttribute('data-srcset'); m.src=m.getAttribute('data-src'); p.classList.remove('wait'); stickerPlace();
 }
 function pickDemoCountry(){          // the tour colors the map with one country so that the next steps have something to show
   if(!DS||refCount) return;
@@ -3179,7 +3246,8 @@ function pickDemoCountry(){          // the tour colors the map with one country
     if(DS.countries[c].name==='Italy'){ var el=document.querySelector('#tree [data-act="cc"][data-c="'+c+'"]'); if(el) el.click(); return; }
   }
 }
-function tourPick(){ siteLoadData().then(function(){ if(tourOn&&TOUR[tourI].k===2) pickDemoCountry(); }); }
+function tourPick(){ siteLoadData().then(tourPickNow); tourPickNow(); }
+function tourPickNow(){ if(tourOn&&TOUR[tourI].k===2) pickDemoCountry(); }     // needs only the names
 
 // ---- guided tour
 var TOUR=[
@@ -3441,7 +3509,7 @@ function siteInit(){
     } else if(e.key==='Escape'&&$('donate').classList.contains('show')){ closeDonate(); }
   },true);
   dnRender();
-  window.__site={DON:DON,effSize:effSize,ZG:ZG,TOUR:TOUR,pickLang:pickLang,setLang:siteSetLang,loadLang:siteLoadLang,get langWant(){ return LANG_WANT; },get langsX(){ return LANGS_X; },dnUri:dnUri,dnUnits:dnUnits,dnFmt:dnFmt,dnErc20:dnErc20,dnNorm:dnNorm,dnAmbig:dnAmbig,dnClean:dnClean,loadData:siteLoadData,loadNames:loadNames,get names(){ return NAMES; },get namesX(){ return NAMES_X; },ready:function(){ return dataState==='ready'; },get dataState(){ return dataState; },wmPattern:wmPattern,stickerPlace:stickerPlace,toolbarPlace:toolbarPlace,startTour:startTour,tourShow:tourShow,openDonate:openDonate,get tourOn(){return tourOn;},get tourI(){return tourI;}};
+  window.__site={namesReady:function(){ return !!DS; },DON:DON,effSize:effSize,ZG:ZG,TOUR:TOUR,pickLang:pickLang,setLang:siteSetLang,loadLang:siteLoadLang,get langWant(){ return LANG_WANT; },get langsX(){ return LANGS_X; },dnUri:dnUri,dnUnits:dnUnits,dnFmt:dnFmt,dnErc20:dnErc20,dnNorm:dnNorm,dnAmbig:dnAmbig,dnClean:dnClean,loadData:siteLoadData,loadNames:loadNames,get names(){ return NAMES; },get namesX(){ return NAMES_X; },ready:function(){ return dataState==='ready'; },get dataState(){ return dataState; },wmPattern:wmPattern,stickerPlace:stickerPlace,toolbarPlace:toolbarPlace,startTour:startTour,tourShow:tourShow,openDonate:openDonate,get tourOn(){return tourOn;},get tourI(){return tourI;}};
 }
 
 // =============== start
